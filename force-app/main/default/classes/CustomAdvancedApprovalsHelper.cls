@@ -638,6 +638,153 @@ public static List<Approval_Custom__c> createCustomApprovalRecordsForSObjects(
     return customApprovals;
     }
 
+                break;
+            }
+        }
+    }
+
+    // Find Quantity mapping and records.
+    if (
+        submittedRecordsByApprovalMapping.containsKey(QUANTITY_FIELD) &&
+        submittedRecordsByApprovalMapping.get(QUANTITY_FIELD).containsKey(COMBINED_TYPE)
+    ) {
+        Map<Custom_Advanced_Approval_Field_Mapping__mdt, Set<SObject>> quantityMappings =
+            submittedRecordsByApprovalMapping.get(QUANTITY_FIELD).get(COMBINED_TYPE);
+
+        for (Custom_Advanced_Approval_Field_Mapping__mdt mapping : quantityMappings.keySet()) {
+            if (
+                mapping.Is_Original_Value__c &&
+                mapping.Target_Field_API_Name__c == 'Quantity'
+            ) {
+                quantityMapping = mapping;
+
+                for (SObject record : quantityMappings.get(mapping)) {
+                    quantityRecordsById.put((Id) record.get('Id'), record);
+                }
+
+                break;
+            }
+        }
+    }
+    // Identify Order Items having BOTH Price and Quantity requests.
+    Set<Id> combinedRecordIds = new Set<Id>();
+    Set<SObject> combinedRecords = new Set<SObject>();
+
+    for (Id recordId : priceRecordsById.keySet()) {
+        if (quantityRecordsById.containsKey(recordId)) {
+            combinedRecordIds.add(recordId);
+            combinedRecords.add(priceRecordsById.get(recordId));
+        }
+    }
+
+    // Create ONE approval for each Order Item with both changes.
+    if (!combinedRecords.isEmpty()) {
+        if (priceMapping == null || quantityMapping == null) {
+            throwAuraException(
+                'Price and Quantity approval mappings are missing or incorrectly configured.'
+            );
+        }
+
+        List<sbaa__ApprovalRule__c> combinedRules =
+            approvalRulesByTypeMap.get(COMBINED_TYPE);
+
+        if (combinedRules == null) {
+    combinedRules = new List<sbaa__ApprovalRule__c>();
+		}
+
+        List<Approval_Custom__c> combinedApprovals = buildApprovalCustomRecords(
+            combinedRecords,
+            combinedRules,
+            PRICE_FIELD,
+            priceMapping,
+            comments
+        );
+
+        // Populate both requested values and both original values
+        // on the same Approval_Custom__c record.
+        for (Approval_Custom__c approval : combinedApprovals) {
+            SObject orderItem = priceRecordsById.get(approval.Order_Product__c);
+
+            approval.Approval_Type__c = COMBINED_TYPE;
+
+            approval.Requested_Price_Change__c =
+                (Decimal) orderItem.get(PRICE_FIELD);
+
+            approval.Requested_Quantity_Change__c =
+                (Decimal) orderItem.get(QUANTITY_FIELD);
+
+            approval.Original_Unit_Price__c =
+                (Decimal) orderItem.get('UnitPrice');
+
+            approval.Original_Quantity__c =
+                (Decimal) orderItem.get('Quantity');
+        }
+
+        customApprovals.addAll(combinedApprovals);
+    }
+
+    // Process all other approval mappings normally.
+    // Skip records already processed as combined Price and Quantity approvals.
+    for (String requestedField : submittedRecordsByApprovalMapping.keySet()) {
+        for (String orderApprovalType :
+            submittedRecordsByApprovalMapping.get(requestedField).keySet()
+        ) {
+            for (
+                Custom_Advanced_Approval_Field_Mapping__mdt fieldMapping :
+                submittedRecordsByApprovalMapping.get(requestedField)
+                    .get(orderApprovalType).keySet()
+            ) {
+                if (!fieldMapping.Is_Original_Value__c) {
+                    continue;
+                }
+
+                Set<SObject> recordsToBuild = new Set<SObject>();
+
+                Set<SObject> records =
+                    submittedRecordsByApprovalMapping.get(requestedField)
+                        .get(orderApprovalType).get(fieldMapping);
+
+                for (SObject record : records) {
+                    Id recordId = (Id) record.get('Id');
+
+                    if (
+                        orderApprovalType == COMBINED_TYPE &&
+                        combinedRecordIds.contains(recordId)
+                    ) {
+                        continue;
+                    }
+
+                    recordsToBuild.add(record);
+                }
+
+                if (recordsToBuild.isEmpty()) {
+                    continue;
+                }
+
+                List<sbaa__ApprovalRule__c> approvalRules =
+                    approvalRulesByTypeMap.get(orderApprovalType);
+
+                if (approvalRules == null) {
+   						 approvalRules = new List<sbaa__ApprovalRule__c>();
+					}
+
+                List<Approval_Custom__c> newApprovals =
+                    buildApprovalCustomRecords(
+                        recordsToBuild,
+                        approvalRules,
+                        requestedField,
+                        fieldMapping,
+                        comments
+                    );
+
+                customApprovals.addAll(newApprovals);
+            }
+        }
+    }
+
+    return customApprovals;
+}
+
     public static List<Approval_Custom__c> buildApprovalCustomRecords(
         Set<SObject> records,
         List<sbaa__ApprovalRule__c> approvalRules,
@@ -906,6 +1053,55 @@ public static Approval_Custom__c createNewCustomApproval(
 
     return result;
     }
+
+    if (approvalCustomRequestedField == null) {
+        throwAuraException(
+            'Could not locate the Requested Field for the Approval Custom Record: ' +
+            requestedField
+        );
+    }
+
+    if (sObjRequestedField == null) {
+        throwAuraException(
+            'Could not locate the Requested Field for the SObject Type: ' +
+            sObjType + '.' + requestedField
+        );
+    }
+
+    result.put(
+        approvalCustomRequestedField,
+        sObj.get(sObjRequestedField)
+    );
+
+    if (sObjTargetField == null) {
+        throwAuraException(
+            'Could not locate the Target Field for the SObject Type: ' +
+            sObjType + '.' + fieldMapping.Target_Field_API_Name__c
+        );
+    }
+
+    if (fieldMapping.Approval_Type__c == 'Date') {
+        result.Original_Customer_Requested_Date_CRD__c =
+            (Date) sObj.get(sObjTargetField);
+
+    } else if (fieldMapping.Approval_Type__c == 'Price') {
+        result.Original_Unit_Price__c =
+            (Decimal) sObj.get(sObjTargetField);
+
+    } else if (fieldMapping.Approval_Type__c == 'Quantity') {
+        result.Original_Quantity__c =
+            (Decimal) sObj.get(sObjTargetField);
+
+    } else if (fieldMapping.Approval_Type__c == 'Price and Quantity') {
+        result.Original_Unit_Price__c =
+            (Decimal) sObj.get('UnitPrice');
+
+        result.Original_Quantity__c =
+            (Decimal) sObj.get('Quantity');
+    }
+
+    return result;
+}
 
     public static Boolean isFilterMatch(SObject sObj, sbaa__ApprovalCondition__c condition, sbaa__ApprovalRule__c rule) {
         Boolean result = false;
