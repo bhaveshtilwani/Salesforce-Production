@@ -561,6 +561,10 @@ export default class ProductPriceExtractor extends LightningElement {
             exportRows.forEach(row => {
                 worksheet.addRow(
                     exportColumns.map(column => {
+
+                        if (column.label === 'Action (Add, Update, No Change, Delete, Inactivate)') {
+                return 'No change';
+            }
                         const value = row[column.fieldName];
 
                         return value == null
@@ -1084,6 +1088,10 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
         stage = 'Writing contracted price records';
         exportRows.forEach(record => {
             const values = exportColumns.map(column => {
+
+                if (column.label === 'Action (Update Pricelist, Add to Pricelist, Delete from Pricelist)') {
+        return 'No change';
+    }
                 const value = record[column.fieldName];
 
                 if (value === null || value === undefined) {
