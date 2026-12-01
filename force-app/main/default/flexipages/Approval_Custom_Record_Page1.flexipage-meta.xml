@@ -9,7 +9,7 @@
                         <valueListItems>
                             <value>Approval_Custom__c.Resync_OrderItem_Approval</value>
                             <visibilityRule>
-                                <booleanFilter>(2 OR 3) AND  1</booleanFilter>
+                                <booleanFilter>(2 OR 3) AND  1 AND 4</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Order_Product__r.SFDC_Integration_Status__c}</leftValue>
                                     <operator>EQUAL</operator>
@@ -24,6 +24,11 @@
                                     <leftValue>{!Record.Status__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Approved</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Eligible_for_resync__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>

@@ -514,7 +514,6 @@ public static List<Approval_Custom__c> createCustomApprovalRecordsForSObjects(
             }
         }
     }
-
     // Identify Order Items having BOTH Price and Quantity requests.
     Set<Id> combinedRecordIds = new Set<Id>();
     Set<SObject> combinedRecords = new Set<SObject>();
@@ -537,10 +536,9 @@ public static List<Approval_Custom__c> createCustomApprovalRecordsForSObjects(
         List<sbaa__ApprovalRule__c> combinedRules =
             approvalRulesByTypeMap.get(COMBINED_TYPE);
 
-        validateRecordListIsNotEmpty(
-            combinedRules,
-            'Approval Rules are not setup for the Price and Quantity Approval Type.'
-        );
+        if (combinedRules == null) {
+    combinedRules = new List<sbaa__ApprovalRule__c>();
+		}
 
         List<Approval_Custom__c> combinedApprovals = buildApprovalCustomRecords(
             combinedRecords,
@@ -614,12 +612,9 @@ public static List<Approval_Custom__c> createCustomApprovalRecordsForSObjects(
                 List<sbaa__ApprovalRule__c> approvalRules =
                     approvalRulesByTypeMap.get(orderApprovalType);
 
-                validateRecordListIsNotEmpty(
-                    approvalRules,
-                    'Approval Rules are not setup for the ' +
-                    orderApprovalType +
-                    ' Approval Type, which has been configured in the Field Mapping Metadata.'
-                );
+                if (approvalRules == null) {
+   						 approvalRules = new List<sbaa__ApprovalRule__c>();
+					}
 
                 List<Approval_Custom__c> newApprovals =
                     buildApprovalCustomRecords(
