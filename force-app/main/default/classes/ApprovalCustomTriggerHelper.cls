@@ -2,7 +2,7 @@
  * Created by adam.mccune on 2/17/23.
  */
 
-public with sharing class ApprovalCustomTriggerHelper {
+    public with sharing class ApprovalCustomTriggerHelper {
     @TestVisible
     static final String NON_APPROVER_STATUS_CHANGE_ERROR =
         'You must be the assigned approver, ' +
@@ -485,11 +485,11 @@ public with sharing class ApprovalCustomTriggerHelper {
         return email;
     }*/
     
-private static Messaging.SingleEmailMessage buildEmail(
-    Approval_Custom__c approvalCustom,
-    List<String> approverEmails,
-    OrderItem orderItem
-) {
+    private static Messaging.SingleEmailMessage buildEmail(
+        Approval_Custom__c approvalCustom,
+        List<String> approverEmails,
+        OrderItem orderItem
+    ) {
     Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
 
     email.setToAddresses(approverEmails);
@@ -586,57 +586,56 @@ private static Messaging.SingleEmailMessage buildEmail(
         } else if (approvalType == 'Expedite') {
             oldValue = 'false';
             newValue = 'true';
+            }
+    
+            approvalInformation =
+                '<p><strong>Approval Type:</strong> ' + approvalType + '</p>' +
+                '<p><strong>Comment:</strong> ' + approvalComment + '</p>' +
+                '<p><strong>Old value:</strong> ' + oldValue + '</p>' +
+                '<p><strong>New value:</strong> ' + newValue + '</p>' +
+                (
+                    approvalType == 'Price' || approvalType == 'Quantity'
+                    ? '<p><strong>Value difference:</strong> ' + valueDifference + '</p>'
+                    : ''
+                );
         }
-
-        approvalInformation =
-            '<p><strong>Approval Type:</strong> ' + approvalType + '</p>' +
-            '<p><strong>Comment:</strong> ' + approvalComment + '</p>' +
-            '<p><strong>Old value:</strong> ' + oldValue + '</p>' +
-            '<p><strong>New value:</strong> ' + newValue + '</p>' +
-            (
-                approvalType == 'Price' || approvalType == 'Quantity'
-                ? '<p><strong>Value difference:</strong> ' + valueDifference + '</p>'
-                : ''
-            );
+    
+        String orderInformation = '';
+    
+        if (orderItem != null) {
+            orderInformation =
+                '<table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse;">' +
+                '<tr><th colspan="2" style="text-align: center;">Order Product Information</th></tr>' +
+                '<tr><td>ERP Order Number</td><td>' +
+                orderItem.Order.ERP_Sales_Order_Number__c +
+                '</td></tr>' +
+                '<tr><td>ERP Order Line</td><td>' +
+                orderItem.ERP_Line__c +
+                '</td></tr>' +
+                '<tr><td>Product Name</td><td>' +
+                orderItem.Product_Name__c +
+                '</td></tr>' +
+                '<tr><td>Account Name</td><td>' +
+                orderItem.Order.Account_Name__c +
+                '</td></tr>' +
+                '</table>';
+        }
+    
+        String htmlBody =
+            '<body>' +
+            '<p>You have been assigned the approval request <a href="' +
+            approvalUrl +
+            '">' +
+            approvalCustom.Name +
+            '</a> for <a href="' +
+            orderItemUrl +
+            '">Order Product</a>.</p>' +
+            orderInformation +
+            approvalInformation +
+            '</body>';
+    
+        email.setHtmlBody(htmlBody);
+    
+        return email;  
     }
-
-    String orderInformation = '';
-
-    if (orderItem != null) {
-        orderInformation =
-            '<table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse;">' +
-            '<tr><th colspan="2" style="text-align: center;">Order Product Information</th></tr>' +
-            '<tr><td>ERP Order Number</td><td>' +
-            orderItem.Order.ERP_Sales_Order_Number__c +
-            '</td></tr>' +
-            '<tr><td>ERP Order Line</td><td>' +
-            orderItem.ERP_Line__c +
-            '</td></tr>' +
-            '<tr><td>Product Name</td><td>' +
-            orderItem.Product_Name__c +
-            '</td></tr>' +
-            '<tr><td>Account Name</td><td>' +
-            orderItem.Order.Account_Name__c +
-            '</td></tr>' +
-            '</table>';
     }
-
-    String htmlBody =
-        '<body>' +
-        '<p>You have been assigned the approval request <a href="' +
-        approvalUrl +
-        '">' +
-        approvalCustom.Name +
-        '</a> for <a href="' +
-        orderItemUrl +
-        '">Order Product</a>.</p>' +
-        orderInformation +
-        approvalInformation +
-        '</body>';
-
-    email.setHtmlBody(htmlBody);
-
-    return email;  
-}
-
-}
