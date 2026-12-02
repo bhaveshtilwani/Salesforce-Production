@@ -622,4 +622,97 @@ insert site;
                 )
         );
     }
+    
+    @IsTest
+static void testCombinedPriceAndQuantityApproval() {
+
+    // Configure the combined Price mapping.
+    Custom_Advanced_Approval_Field_Mapping__mdt priceMapping =
+        new Custom_Advanced_Approval_Field_Mapping__mdt(
+            DeveloperName = 'Test_Combined_Price',
+            MasterLabel = 'Test Combined Price',
+            Approval_Type__c = 'Price and Quantity',
+            Object_API_Name__c = 'OrderItem',
+            Requested_Field_API_Name__c = 'Requested_Price_Change__c',
+            Target_Field_API_Name__c = 'UnitPrice',
+            Is_Original_Value__c = true
+        );
+
+    // Configure the combined Quantity mapping.
+    Custom_Advanced_Approval_Field_Mapping__mdt quantityMapping =
+        new Custom_Advanced_Approval_Field_Mapping__mdt(
+            DeveloperName = 'Test_Combined_Quantity',
+            MasterLabel = 'Test Combined Quantity',
+            Approval_Type__c = 'Price and Quantity',
+            Object_API_Name__c = 'OrderItem',
+            Requested_Field_API_Name__c = 'Requested_Quantity_Change__c',
+            Target_Field_API_Name__c = 'Quantity',
+            Is_Original_Value__c = true
+        );
+
+    // Inject mappings into the helper.
+    CustomAdvancedApprovalsHelper.approvalFieldMappings =
+        new List<Custom_Advanced_Approval_Field_Mapping__mdt>{
+            priceMapping,
+            quantityMapping
+        };
+
+    // Get an OrderItem with both requested changes.
+    OrderItem item = [
+        SELECT Id, UnitPrice, Quantity,
+               Requested_Price_Change__c,
+               Requested_Quantity_Change__c
+        FROM OrderItem
+        LIMIT 1
+    ];
+
+    item.Requested_Price_Change__c = 125;
+    item.Requested_Quantity_Change__c = 10;
+    update item;
+
+    // Submit the same OrderItem for both changes.
+    item = [
+        SELECT Id, UnitPrice, Quantity,
+               Requested_Price_Change__c,
+               Requested_Quantity_Change__c
+        FROM OrderItem
+        WHERE Id = :item.Id
+    ];
+
+    Test.startTest();
+
+    CustomAdvancedApprovalsHelper.processSubmitRecordsForApproval(
+        new List<SObject>{ item },
+        'Combined Price and Quantity test'
+    );
+
+    Test.stopTest();
+
+    // Verify that a combined approval was created.
+    List<Approval_Custom__c> approvals = [
+        SELECT Id,
+               Approval_Type__c,
+               Order_Product__c,
+               Requested_Price_Change__c,
+               Requested_Quantity_Change__c,
+               Original_Unit_Price__c,
+               Original_Quantity__c
+        FROM Approval_Custom__c
+        WHERE Order_Product__c = :item.Id
+        AND Approval_Type__c = 'Price and Quantity'
+    ];
+
+    System.assert(
+        !approvals.isEmpty(),
+        'A combined Price and Quantity approval should be created.'
+    );
+
+    Approval_Custom__c approval = approvals[0];
+
+    System.assertEquals('Price and Quantity', approval.Approval_Type__c);
+    System.assertEquals(125, approval.Requested_Price_Change__c);
+    System.assertEquals(10, approval.Requested_Quantity_Change__c);
+    System.assertEquals(item.UnitPrice, approval.Original_Unit_Price__c);
+    System.assertEquals(item.Quantity, approval.Original_Quantity__c);
+}
 }
