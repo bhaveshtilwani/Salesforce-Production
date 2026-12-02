@@ -1,6 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import searchProducts from '@salesforce/apex/ProductPriceExportController.searchProducts';
 import exportProducts from '@salesforce/apex/ProductPriceExportController.exportProducts';
+import getSellingSiteMappings from '@salesforce/apex/ProductPriceExportController.getSellingSiteMappings';
 import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
 import PRODUCT_OBJECT from '@salesforce/schema/Product2';
 import PRODUCT_LINE_FIELD from '@salesforce/schema/Product2.PKI_Product_Line__c';
@@ -12,6 +13,9 @@ import searchC2Accounts from '@salesforce/apex/ProductPriceExportController.sear
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { loadScript } from 'lightning/platformResourceLoader';
 import EXCELJS from '@salesforce/resourceUrl/ExcelJS115';
+
+
+
 
 export default class ProductPriceExtractor extends LightningElement {
 
@@ -383,6 +387,51 @@ export default class ProductPriceExtractor extends LightningElement {
         });
     }
 
+    applySellingSiteDropdown(workbook, worksheet, columns, firstDataRow, lastDataRow, siteMappings, siteColumnDeveloperName) {
+        const siteColumnIndex = columns.findIndex(
+            column =>
+                String(column.developerName || '').trim().toLowerCase() ===
+                String(siteColumnDeveloperName || '').trim().toLowerCase()
+        );
+
+        const validSiteNames = (Array.isArray(siteMappings) ? siteMappings : [])
+            .map(mapping => String(mapping?.sellingSite ?? '').trim())
+            .filter(Boolean);
+
+        // If the Selling Site column or mappings are not configured, leave the
+        // workbook unchanged rather than failing an otherwise valid export.
+        if (siteColumnIndex === -1 || !validSiteNames.length || lastDataRow < firstDataRow) {
+            return;
+        }
+
+        const siteMappingWorksheet = workbook.getWorksheet('SiteMapping');
+        if (!siteMappingWorksheet) {
+            return;
+        }
+
+        // A named range allows the validation list to refer to another
+        // worksheet and avoids Excel's 255-character inline-list limit.
+        const namedRange = 'SellingSiteOptions';
+        const lastMappingRow = validSiteNames.length + 1;
+        workbook.definedNames.add(
+            `'SiteMapping'!$A$2:$A$${lastMappingRow}`,
+            namedRange
+        );
+
+        const columnNumber = siteColumnIndex + 1;
+        for (let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
+            worksheet.getCell(rowNumber, columnNumber).dataValidation = {
+                type: 'list',
+                allowBlank: true,
+                formulae: [`=${namedRange}`],
+                showErrorMessage: true,
+                errorStyle: 'stop',
+                errorTitle: 'Invalid Selling Site',
+                error: 'Please select a Selling Site from the dropdown list.'
+            };
+        }
+    }
+
     applyMetadataFormulas(worksheet, columns, firstDataRow, lastDataRow) {
         // Use the same metadata-driven formula engine for both export types,
         // but normalize and validate formulas before writing any XLSX formula XML.
@@ -450,6 +499,7 @@ export default class ProductPriceExtractor extends LightningElement {
     excelFormula: column.excelFormula
 })));
             const exportRows = result?.rows || [];
+            const siteMappings = await getSellingSiteMappings();
 
             if (!exportColumns.length) {
                 throw new Error(
@@ -476,6 +526,7 @@ export default class ProductPriceExtractor extends LightningElement {
             const worksheet = workbook.addWorksheet(
                 'Product Prices'
             );
+            this.addSiteMappingWorksheet(workbook, siteMappings);
 
             console.log(
                 'Export column configuration:',
@@ -602,6 +653,17 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
     };
 }
 */
+            // APPLY SELLING SITE DROPDOWN FROM THE DYNAMIC SITE MAPPING
+            this.applySellingSiteDropdown(
+                workbook,
+                worksheet,
+                exportColumns,
+                3,
+                worksheet.rowCount,
+                siteMappings,
+                'Selling_Site'
+            );
+
             // APPLY FORMULAS CONFIGURED IN CUSTOM METADATA
             this.applyMetadataFormulas(worksheet, exportColumns, 3, worksheet.rowCount);
 
@@ -671,6 +733,85 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
         }
     }
 
+
+    normalizeTemplateColumnName(value) {
+        return String(value || '')
+            .replace(/[^A-Za-z0-9]/g, '')
+            .toLowerCase();
+    }
+
+    findTemplateColumnIndex(columns, candidateNames) {
+        const candidates = new Set(
+            candidateNames.map(name => this.normalizeTemplateColumnName(name))
+        );
+
+        return columns.findIndex(column =>
+            [
+                column.developerName,
+                column.fieldName,
+                column.label
+            ].some(value =>
+                candidates.has(this.normalizeTemplateColumnName(value))
+            )
+        );
+    }
+
+    addSiteMappingWorksheet(workbook, siteMappings = []) {
+        const worksheet = workbook.addWorksheet('SiteMapping');
+
+        worksheet.columns = [
+            {
+                header: 'Selling Site',
+                key: 'sellingSite',
+                width: 28,
+                style: { numFmt: '@' }
+            },
+            {
+                header: 'Sales Organization',
+                key: 'salesOrganization',
+                width: 24,
+                style: { numFmt: '@' }
+            },
+            {
+                header: 'Distribution Channel',
+                key: 'distributionChannel',
+                width: 24,
+                style: { numFmt: '@' }
+            }
+        ];
+
+        const headerRow = worksheet.getRow(1);
+        headerRow.font = { bold: true };
+        headerRow.alignment = {
+            vertical: 'middle',
+            horizontal: 'center',
+            wrapText: true
+        };
+
+        // Values are written as strings to preserve leading zeros.
+        (Array.isArray(siteMappings) ? siteMappings : []).forEach(mapping => {
+            worksheet.addRow([
+                String(mapping?.sellingSite ?? ''),
+                String(mapping?.salesOrganization ?? ''),
+                String(mapping?.distributionChannel ?? '')
+            ]);
+        });
+
+        worksheet.eachRow(row => {
+            row.eachCell({ includeEmpty: true }, cell => {
+                cell.numFmt = '@';
+            });
+        });
+
+        worksheet.views = [{ state: 'frozen', ySplit: 1 }];
+        worksheet.autoFilter = {
+            from: 'A1',
+            to: `C${Math.max(1, worksheet.rowCount)}`
+        };
+
+        return worksheet;
+    }
+
     async handleExtractForNewProducts() {
         this.isLoading = true;
 
@@ -696,7 +837,6 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
             }
 
             const workbook = new window.ExcelJS.Workbook();
-
             const worksheet = workbook.addWorksheet(
                 'New Product Template'
             );
@@ -1022,6 +1162,7 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
 
         const exportColumns = result?.columns || [];
         const exportRows = result?.rows || [];
+        const siteMappings = await getSellingSiteMappings();
 
         if (!exportColumns.length) {
             throw new Error(
@@ -1047,6 +1188,7 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
         const workbook = new ExcelJS.Workbook();
         workbook.calcProperties = { fullCalcOnLoad: true, forceFullCalc: true, calcMode: 'auto' };
         const worksheet = workbook.addWorksheet('Contracted Prices');
+        this.addSiteMappingWorksheet(workbook, siteMappings);
 
         worksheet.columns = exportColumns.map(column => ({
             width: Math.max(
@@ -1123,6 +1265,17 @@ for (let rowNumber = 3; rowNumber <= worksheet.rowCount; rowNumber++) {
 
             worksheet.addRow(values);
         });
+
+        // APPLY SELLING SITE DROPDOWN FROM THE DYNAMIC SITE MAPPING
+        this.applySellingSiteDropdown(
+            workbook,
+            worksheet,
+            exportColumns,
+            3,
+            worksheet.rowCount,
+            siteMappings,
+            'Selling_SiteContracted'
+        );
 
         // 7. Apply metadata-driven Excel formulas to contracted price rows.
         this.applyMetadataFormulas(worksheet, exportColumns, 3, worksheet.rowCount);
