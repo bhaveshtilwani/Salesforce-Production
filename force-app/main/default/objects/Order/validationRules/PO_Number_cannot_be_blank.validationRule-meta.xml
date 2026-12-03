@@ -3,7 +3,10 @@
     <fullName>PO_Number_cannot_be_blank</fullName>
     <active>true</active>
     <description>PO Number must be filled in</description>
-    <errorConditionFormula>ISBLANK(PoNumber)</errorConditionFormula>
+    <errorConditionFormula>AND(
+    ISBLANK(PoNumber),
+    $RecordType.DeveloperName &lt;&gt; &quot;SAP_Order_Confirmation&quot;
+)</errorConditionFormula>
     <errorDisplayField>PoNumber</errorDisplayField>
     <errorMessage>PO Number cannot be blank</errorMessage>
 </ValidationRule>
