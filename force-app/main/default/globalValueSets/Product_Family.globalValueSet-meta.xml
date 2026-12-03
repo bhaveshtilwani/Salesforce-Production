@@ -131,6 +131,16 @@
         <label>Metrology &amp; Inspection</label>
     </customValue>
     <customValue>
+        <fullName>Metrology and Inspection Boulder</fullName>
+        <default>false</default>
+        <label>Metrology and Inspection Boulder</label>
+    </customValue>
+    <customValue>
+        <fullName>Metrology and Inspection Goettingen</fullName>
+        <default>false</default>
+        <label>Metrology and Inspection Goettingen</label>
+    </customValue>
+    <customValue>
         <fullName>Microwave</fullName>
         <default>false</default>
         <label>Microwave</label>
@@ -191,6 +201,16 @@
         <label>Precision Optics</label>
     </customValue>
     <customValue>
+        <fullName>Precision Optics Boulder</fullName>
+        <default>false</default>
+        <label>Precision Optics Boulder</label>
+    </customValue>
+    <customValue>
+        <fullName>Precision Optics Singapore</fullName>
+        <default>false</default>
+        <label>Precision Optics Singapore</label>
+    </customValue>
+    <customValue>
         <fullName>Precision Optronics</fullName>
         <default>false</default>
         <label>Precision Optronics</label>
@@ -234,28 +254,6 @@
         <fullName>Thermopile</fullName>
         <default>false</default>
         <label>Thermopile</label>
-    </customValue>
-    <customValue>
-        <fullName>Precision Optics Boulder</fullName>
-        <default>false</default>
-        <label>Precision Optics Boulder</label>
-    </customValue>
-    <customValue>
-        <fullName>Semiconductor Singapore</fullName>
-        <default>false</default>
-        <label>Semiconductor Singapore</label>
-    </customValue>
-    <customValue>
-        <fullName>--None--</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>--None--</label>
-    </customValue>
-    <customValue>
-        <fullName>High Performance, X-Ray detection A..</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>High Performance, X-Ray detection A..</label>
     </customValue>
     <customValue>
         <fullName>Thermopiles</fullName>
@@ -762,6 +760,12 @@
         <label>Semiconductor Boulder</label>
     </customValue>
     <customValue>
+        <fullName>Semiconductor Singapore</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Semiconductor Singapore</label>
+    </customValue>
+    <customValue>
         <fullName>UNKNOWN FAMILY</fullName>
         <default>false</default>
         <isActive>false</isActive>
@@ -826,18 +830,6 @@
         <default>false</default>
         <isActive>false</isActive>
         <label>HighNA EUV Lithography</label>
-    </customValue>
-    <customValue>
-        <fullName>Metrology and Inspection Goettingen</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Metrology and Inspection Goettingen</label>
-    </customValue>
-    <customValue>
-        <fullName>Metrology and Inspection Boulder</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Metrology and Inspection Boulder</label>
     </customValue>
     <customValue>
         <fullName>High NA EUV Lithography</fullName>
@@ -916,12 +908,6 @@
         <default>false</default>
         <isActive>false</isActive>
         <label>SR- Regulatory</label>
-    </customValue>
-    <customValue>
-        <fullName>Precision Optics Singapore</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Precision Optics Singapore</label>
     </customValue>
     <customValue>
         <fullName>UV and Microscopy</fullName>
@@ -1216,6 +1202,18 @@
         <default>false</default>
         <isActive>false</isActive>
         <label>DISTY</label>
+    </customValue>
+    <customValue>
+        <fullName>--None--</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>--None--</label>
+    </customValue>
+    <customValue>
+        <fullName>High Performance, X-Ray detection A..</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>High Performance, X-Ray detection A..</label>
     </customValue>
     <masterLabel>Product Line</masterLabel>
     <sorted>true</sorted>
