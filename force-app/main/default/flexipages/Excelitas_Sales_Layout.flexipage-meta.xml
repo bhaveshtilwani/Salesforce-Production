@@ -69,6 +69,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Opportunity_Number__c</fieldItem>
                 <identifier>RecordOpportunity_Number_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -79,6 +85,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.OwnerId</fieldItem>
                 <identifier>RecordOwnerIdField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -89,6 +101,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Primary_Contact__c</fieldItem>
                 <identifier>RecordPrimary_Contact_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-826abb5f-360e-4c4b-8b37-676cc3141201</name>
@@ -133,6 +151,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Priority__c</fieldItem>
                 <identifier>RecordPriority_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -143,6 +167,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Channel_Partner__c</fieldItem>
                 <identifier>RecordChannel_Partner_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -153,6 +183,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.End_Customer__c</fieldItem>
                 <identifier>RecordEnd_Customer_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-514dad48-88b5-4ae1-9812-d926225d5610</name>
@@ -201,6 +237,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Summary_Status__c</fieldItem>
                 <identifier>RecordSummary_Status_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -211,6 +253,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.NextStep</fieldItem>
                 <identifier>RecordNextStepField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-43a9b821-653b-40fe-92d2-0396651ece3d</name>
@@ -249,6 +297,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Close_Year_1__c</fieldItem>
                 <identifier>RecordClose_Year_1_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -259,6 +313,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Expected_1st_Yr_of_Full_Rate_Production__c</fieldItem>
                 <identifier>RecordExpected_First_Year_of_Full_Rate_Product_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -307,6 +367,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Days_to_Close_Date__c</fieldItem>
                 <identifier>RecordDays_to_Close_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -317,6 +383,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Expected_Bookings_Date__c</fieldItem>
                 <identifier>RecordExpected_Bookings_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -327,6 +399,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Actual_Close_Date__c</fieldItem>
                 <identifier>RecordActual_Close_Date_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -392,6 +470,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Opportunity_Status__c</fieldItem>
                 <identifier>RecordOpportunity_Status_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d2c3316b-c200-43a6-97f6-684a535e6187</name>
@@ -406,6 +490,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Closed_Lost_Explanation__c</fieldItem>
                 <identifier>RecordClosed_Lost_Explanation_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -416,6 +506,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Closed_Other_Explanation__c</fieldItem>
                 <identifier>RecordClosed_Other_Explanation_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-e1f677e7-4c1b-47a0-bf4d-e58c30c2a05e</name>
@@ -454,6 +550,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.In_Year_Revenue_Forecast__c</fieldItem>
                 <identifier>RecordIn_Year_Revenue_Forecast_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -474,6 +576,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Full_Production_Annual_Value__c</fieldItem>
                 <identifier>RecordFull_Production_Annual_Value_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -484,6 +592,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Amount</fieldItem>
                 <identifier>RecordAmountField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8cc25663-eae0-44f5-a3ce-c47061186466</name>
@@ -542,6 +656,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Weighted_Opportunity_Value__c</fieldItem>
                 <identifier>RecordWeighted_Opportunity_Value_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-22afbab7-9dda-43a8-bb96-0475513482c7</name>
@@ -600,6 +720,33 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Business_Unit__c</fieldItem>
                 <identifier>RecordBusiness_Unit_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>(1 OR 2) OR ((3 OR 4) AND 5)</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Advanced Lighting Systems</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Integrated Optronics &amp; Avionics</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Advanced Lighting Systems</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Integrated Optronics &amp; Avionics</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -610,6 +757,33 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Product_LineGlobal__c</fieldItem>
                 <identifier>RecordProduct_LineGlobal_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>(1 OR 2) OR ((3 OR 4) AND 5)</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Advanced Lighting Systems</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Integrated Optronics &amp; Avionics</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Advanced Lighting Systems</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Division__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Integrated Optronics &amp; Avionics</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -620,6 +794,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Product_SubFamily__c</fieldItem>
                 <identifier>RecordProduct_SubFamily_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-a8aff969-a23d-4f5d-8811-f1df70f9d02c</name>
@@ -634,6 +814,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Market_Segment_global__c</fieldItem>
                 <identifier>RecordMarket_Segment_global_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -644,6 +830,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Application_global__c</fieldItem>
                 <identifier>RecordApplication_global_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -654,6 +846,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Application_Picklist__c</fieldItem>
                 <identifier>RecordApplication_Picklist_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -664,6 +862,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Application__c</fieldItem>
                 <identifier>RecordApplication_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -674,6 +878,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Product_Type__c</fieldItem>
                 <identifier>RecordProduct_Type_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-ab89ff98-885d-42d5-828b-2594146e72bc</name>
@@ -1145,6 +1355,12 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection7</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -1163,6 +1379,12 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection8</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
