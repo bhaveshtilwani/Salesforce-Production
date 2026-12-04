@@ -639,13 +639,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Probability</fieldItem>
                 <identifier>RecordProbabilityField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Division__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>Integrated Optronics &amp; Avionics</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
