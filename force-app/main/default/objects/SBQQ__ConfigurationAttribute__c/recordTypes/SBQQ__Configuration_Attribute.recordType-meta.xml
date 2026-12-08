@@ -5,43 +5,6 @@
     <description>Configuration Attribute associated to a product</description>
     <label>Configuration Attribute</label>
     <picklistValues>
-        <picklist>SBQQ__ColumnOrder__c</picklist>
-        <values>
-            <fullName>1</fullName>
-            <default>true</default>
-        </values>
-        <values>
-            <fullName>2</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>3</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>SBQQ__DefaultObject__c</picklist>
-        <values>
-            <fullName>Quote%5F%5Fc</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>QuoteLineGroup%5F%5Fc</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>SBQQ__Position__c</picklist>
-        <values>
-            <fullName>Bottom</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Top</fullName>
-            <default>true</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>SBQQ__TargetField__c</picklist>
         <values>
             <fullName>Charge_Type%5F%5Fc</fullName>

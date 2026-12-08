@@ -1,0 +1,26 @@
+<messaging:emailTemplate subject="APPROVAL REQUESTED for {!relatedTo.Quote__r.Name}" recipientType="User" relatedToType="sbaa__Approval__c">
+    <messaging:htmlEmailBody >
+        <body style="font-family: 'Trebuchet MS'">
+            {!relatedTo.Quote__r.SubmittedUser__r.Name} has requested that you approve the following quote lines for all {!relatedTo.sbaa__ApprovalChain__r.Name} products:
+            <br/>
+            <br/>
+            <b>Quote: </b> <a style="font-size:16px; font-weight:bold;" href="{!LEFT($Api.Partner_Server_URL_140,FIND('.com',$Api.Partner_Server_URL_140)+4)+relatedTo.Quote__r.Id}">{!relatedTo.Quote__r.Name}</a>
+            <br/>
+            <b>Account: </b> {!relatedTo.Quote__r.SBQQ__Account__r.Name}
+            <br/>
+            <b>Sales Rep Comments:  </b> <apex:outputText value="{!relatedTo.Quote__r.Internal_Comments__c}" escape="false" />
+            <br/>
+            <b>Quote Total: </b> {!relatedTo.Quote__r.CurrencyISOCode} <apex:outputText value="{0, number, ###,###,###.00}"> <apex:param value="{!relatedTo.Quote__r.SBQQ__NetAmount__c}" /></apex:outputText>
+            <br/>
+            <b>Average Discount: </b> {!relatedTo.Quote__r.SBQQ__AverageCustomerDiscount__c}
+            <br/>
+            <br/>
+            Your approval is required - once you have reviewed all quote lines pertaining to you, please navigate to the Approval Detail page and click either “Approve” or “Reject”. If you choose to reject the approval or make changes to the quote before approving, please provide a reason why in the comments box.
+            <br/>
+            <br/>
+            <b>Quote Total is the value of the quantities on the quote that we believe the customer will buy.</b>
+            <br/> 
+            <b>Approval Value uses the total of all largest quantity breaks that the customer requested for approval.</b>
+        </body>
+    </messaging:htmlEmailBody>
+</messaging:emailTemplate>
