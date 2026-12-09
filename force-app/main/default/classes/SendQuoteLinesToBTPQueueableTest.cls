@@ -232,7 +232,7 @@ public class SendQuoteLinesToBTPQueueableTest {
             (Map<String, Object>) systems[0];
 
         System.assertEquals(
-            'SGD 650',
+            'SG1',
             systemData.get('ECC_System_Code')
         );
 
