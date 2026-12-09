@@ -442,8 +442,7 @@ public class SendQuoteLinesToBTPQueueableTest {
        ============================================================ */
     @IsTest
     static void testNoEligibleQuoteLines() {
-
-        SBQQ__QuoteLine__c ql = getEligibleQuoteLine();
+		SBQQ__QuoteLine__c ql = getEligibleQuoteLine();
         Id quoteId = ql.SBQQ__Quote__c;
 
         ql.Customer_ERP_ID__c = null;
