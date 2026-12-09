@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>PKI_Product_Family__c</fullName>
+    <description>.</description>
     <label>Product Line</label>
     <required>false</required>
     <trackHistory>true</trackHistory>
@@ -35,6 +36,14 @@
             <valueName>Metrology &amp; Inspection</valueName>
         </valueSettings>
         <valueSettings>
+            <controllingFieldValue>Metrology &amp; Inspection BU</controllingFieldValue>
+            <valueName>Metrology and Inspection Boulder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Metrology &amp; Inspection BU</controllingFieldValue>
+            <valueName>Metrology and Inspection Goettingen</valueName>
+        </valueSettings>
+        <valueSettings>
             <controllingFieldValue>Precision Manufacturing</controllingFieldValue>
             <valueName>Catalog and Other</valueName>
         </valueSettings>
@@ -46,6 +55,11 @@
             <controllingFieldValue>Precision Manufacturing</controllingFieldValue>
             <controllingFieldValue>Semiconductor Equipment</controllingFieldValue>
             <valueName>Precision Optics</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Precision Manufacturing</controllingFieldValue>
+            <controllingFieldValue>Semiconductor Equipment</controllingFieldValue>
+            <valueName>Precision Optics Boulder</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Semiconductor Equipment</controllingFieldValue>
@@ -104,10 +118,6 @@
             <valueName>Optics &amp; Imaging</valueName>
         </valueSettings>
         <valueSettings>
-            <controllingFieldValue>Imaging &amp; Laser Systems BU</controllingFieldValue>
-            <valueName>Optics &amp; Imaging Systems</valueName>
-        </valueSettings>
-        <valueSettings>
             <controllingFieldValue>Plasma Light Sources BU</controllingFieldValue>
             <valueName>Analytical</valueName>
         </valueSettings>
@@ -138,6 +148,10 @@
         <valueSettings>
             <controllingFieldValue>Solutions BU</controllingFieldValue>
             <valueName>Optical Systems</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Solutions BU</controllingFieldValue>
+            <valueName>Precision Optics Singapore</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Solutions BU</controllingFieldValue>
