@@ -14,7 +14,6 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
     if (value == null) {
         return null;
     }
-
     // Negative remains negative.
     // Positive remains positive.
     // Zero remains zero.
@@ -49,10 +48,24 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
         }
     }
 
+private static void writeMOQ(
+    JSONGenerator gen,
+    String fieldName,
+    String moqValue
+) {
+    if (String.isNotBlank(moqValue)) {
+        gen.writeNumberField(
+            fieldName,
+            Decimal.valueOf(moqValue.trim())
+        );
+    }
+}//MOQ
+
     private static void addTier(
         JSONGenerator gen,
         Integer lineNumber,
         Decimal qty,
+        Decimal moq,//new
         Decimal listPrice,
         Decimal price,
         String energyPct
@@ -60,12 +73,13 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
 
         if (qty != null || listPrice != null || price != null) {
 
-            System.debug(
-                'Tier Added -> Line: ' + lineNumber +
-                ' Qty: ' + qty +
-                ' ListPrice: ' + listPrice +
-                ' Price: ' + price
-            );
+           System.debug(
+            'Tier Added -> Line: ' + lineNumber +
+            ' Qty: ' + qty +
+            ' MOQ: ' + moq +
+            ' ListPrice: ' + listPrice +
+            ' Price: ' + price
+        );
 
             gen.writeStartObject();
 
@@ -79,6 +93,10 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                 'Quantity',
                 qty
             );
+            
+       if (moq != null) {
+    gen.writeNumberField('MOQ', moq);
+}//MOQ
 
             writeNumberOrNull(
                 gen,
@@ -250,6 +268,7 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                		Product_SKU__c,
                     PKI_Product_Family__c,
                     CreatedDate,
+                	MOQ__c,//new
                 	Product_Code__c,
 					Charge_Type__c,
                     SBQQ__Quantity__c,
@@ -304,6 +323,29 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                 System.debug('No eligible QuoteLines found.');
                 return;
             }
+            
+            Map<String, List<SBQQ__QuoteLine__c>> siteToQuoteLines =
+    new Map<String, List<SBQQ__QuoteLine__c>>();
+
+for (SBQQ__QuoteLine__c ql : quoteLines) {
+
+    String siteName = ql.Excelitas_Site__r.Name;
+
+    if (!siteToQuoteLines.containsKey(siteName)) {
+        siteToQuoteLines.put(
+            siteName,
+            new List<SBQQ__QuoteLine__c>()
+        );
+    }
+
+    siteToQuoteLines.get(siteName).add(ql);
+}
+
+List<String> siteNames = new List<String>(
+    siteToQuoteLines.keySet()
+);
+
+siteNames.sort();//additional logic
 
             /* ===== STEP 3 : BUILD JSON ===== */
 
@@ -370,31 +412,32 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
 
             gen.writeStringField(
                 'ECC_System_Code',
-                'SGD 650'
+                'SG1'
             );
 
-            /* ===== SITES ===== */
+gen.writeFieldName('Sites');
+gen.writeStartArray();
 
-            gen.writeFieldName('Sites');
+Integer quoteLineCounter = 1;
 
-            gen.writeStartArray();
+for (String siteName : siteNames) {
 
-            gen.writeStartObject();
+    gen.writeStartObject();
 
-            gen.writeStringField(
-                'Excelitas_Site',
-                header.Excelitas_Site__r.Name
-            );
+    gen.writeStringField(
+        'Excelitas_Site',
+        siteName
+    );
 
-            /* ===== QUOTE LINES ===== */
+    /* ===== QUOTE LINES ===== */
 
-            gen.writeFieldName('QuoteLines');
+    gen.writeFieldName('QuoteLines');
+    gen.writeStartArray();
 
-            gen.writeStartArray();
+    List<SBQQ__QuoteLine__c> siteQuoteLines =
+        siteToQuoteLines.get(siteName);
 
-            Integer quoteLineCounter = 1;
-
-            for (SBQQ__QuoteLine__c ql : quoteLines) {
+    for (SBQQ__QuoteLine__c ql : siteQuoteLines) {
 
                 System.debug('--------------------------------');
                 System.debug('Processing QuoteLine => ' + ql.Id);
@@ -421,13 +464,10 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                 
                 /*
                  * Product Code vs Product SKU logic
-                 *
                  * If Product SKU is different from Product Code,
                  * send Product SKU to BTP.
-                 *
                  * If Product SKU is same as Product Code,
                  * send Product Code.
-                 *
                  * If Product SKU is blank, fall back to Product Code.
                  */
                 if (String.isNotBlank(ql.Product_SKU__c)) {
@@ -489,7 +529,6 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                 
                 }
                 
-                
                 /* ===== MISCELLANEOUS CHARGES ===== */
                 
                 else if (ql.Charge_Type__c == 'Miscellaneous Charges'&& ql.Product_Code__c == 'New Product') {
@@ -498,7 +537,6 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                 
                 }
                 
-                
                 /* ===== NRE CHARGES ===== */
                 
                 else if (ql.Charge_Type__c == 'NRE Charges'&& ql.Product_Code__c == 'New Product') {
@@ -506,8 +544,7 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                     finalProductCode = nreCode;
                 
                 }
-                
-                
+                                
                 /* ===== VALIDATE PRODUCT CODE ===== */
                 
                 if (String.isBlank(finalProductCode)) {
@@ -548,6 +585,11 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                     'Quantity',
                     ql.SBQQ__Quantity__c
                 );
+                    writeMOQ(
+                gen,
+                'MOQ',
+                ql.MOQ__c
+            ); //new
 
                 writeNumberOrNull(
                     gen,
@@ -566,6 +608,7 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                     'SpecialPrice',
                     ql.SBQQ__SpecialPrice__c
                 );
+    	  
                 
                  /* ===== DISCOUNT ===== */
                       if (
@@ -608,65 +651,75 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                     ql.Revenue_Recognition_Type__c
                 );
             }
-                
-          
             }
 
-                /* ===== TIER PRICING ===== */
+               /* ===== TIER PRICING ===== */
 
-                gen.writeFieldName('TierPricing');
+gen.writeFieldName('TierPricing');
+gen.writeStartArray();
 
-                gen.writeStartArray();
+addTier(
+    gen,
+    lineBase + 1,
+    ql.Quantity_2__c,
+    ql.SBQQ__Quantity__c != null
+        ? ql.SBQQ__Quantity__c + 1
+        : null,
+    ql.List_Unit_Price_2_Approved__c,
+    ql.Price_2__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 1,
-                    ql.Quantity_2__c,
-                    ql.List_Unit_Price_2_Approved__c,
-                    ql.Price_2__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+addTier(
+    gen,
+    lineBase + 2,
+    ql.Quantity_3__c,
+    ql.Quantity_2__c != null
+        ? ql.Quantity_2__c + 1
+        : null,
+    ql.List_Unit_Price_3_Approved__c,
+    ql.Price_3__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 2,
-                    ql.Quantity_3__c,
-                    ql.List_Unit_Price_3_Approved__c,
-                    ql.Price_3__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+addTier(
+    gen,
+    lineBase + 3,
+    ql.Quantity_4__c,
+    ql.Quantity_3__c != null
+        ? ql.Quantity_3__c + 1
+        : null,
+    ql.List_Unit_Price_4_Approved__c,
+    ql.Price_4__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 3,
-                    ql.Quantity_4__c,
-                    ql.List_Unit_Price_4_Approved__c,
-                    ql.Price_4__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+addTier(
+    gen,
+    lineBase + 4,
+    ql.Quantity_5__c,
+    ql.Quantity_4__c != null
+        ? ql.Quantity_4__c + 1
+        : null,
+    ql.List_Unit_Price_5_Approved__c,
+    ql.Price_5__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 4,
-                    ql.Quantity_5__c,
-                    ql.List_Unit_Price_5_Approved__c,
-                    ql.Price_5__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+gen.writeEndArray(); // TierPricing
 
-                gen.writeEndArray();
-
-                gen.writeEndObject();
+                gen.writeEndObject();// Quote Line
 
                 quoteLineCounter++;
-            }
+            } //Quote Line loop
 
-            gen.writeEndArray();
-            gen.writeEndObject();
-            gen.writeEndArray();
-            gen.writeEndObject();
-            gen.writeEndArray();
-            gen.writeEndObject();
+            gen.writeEndArray(); // QuoteLines
+            gen.writeEndObject(); // Site
+}
+            gen.writeEndArray(); // Sites
+            gen.writeEndObject(); // System
+            gen.writeEndArray(); // System
+            gen.writeEndObject(); // Root
 
             payload = gen.getAsString();
 
@@ -692,11 +745,12 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
 
             System.debug('Response Code => ' + res.getStatusCode());
             System.debug('Response Body => ' + res.getBody());
-
+// Determine site for logging
+String logExcelitasSite = String.join(siteNames, ', ');
             upsertLog(
                 existingLogId,
                 quoteId,
-                header.Excelitas_Site__r.Name,
+                logExcelitasSite,
                 header,
                 payload,
                 (
