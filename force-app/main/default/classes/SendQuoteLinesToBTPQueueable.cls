@@ -48,10 +48,24 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
         }
     }
 
+private static void writeMOQ(
+    JSONGenerator gen,
+    String fieldName,
+    String moqValue
+) {
+    if (String.isNotBlank(moqValue)) {
+        gen.writeNumberField(
+            fieldName,
+            Decimal.valueOf(moqValue.trim())
+        );
+    }
+}//MOQ
+
     private static void addTier(
         JSONGenerator gen,
         Integer lineNumber,
         Decimal qty,
+        Decimal moq,//new
         Decimal listPrice,
         Decimal price,
         String energyPct
@@ -59,12 +73,13 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
 
         if (qty != null || listPrice != null || price != null) {
 
-            System.debug(
-                'Tier Added -> Line: ' + lineNumber +
-                ' Qty: ' + qty +
-                ' ListPrice: ' + listPrice +
-                ' Price: ' + price
-            );
+           System.debug(
+            'Tier Added -> Line: ' + lineNumber +
+            ' Qty: ' + qty +
+            ' MOQ: ' + moq +
+            ' ListPrice: ' + listPrice +
+            ' Price: ' + price
+        );
 
             gen.writeStartObject();
 
@@ -78,6 +93,10 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                 'Quantity',
                 qty
             );
+            
+       if (moq != null) {
+    gen.writeNumberField('MOQ', moq);
+}//MOQ
 
             writeNumberOrNull(
                 gen,
@@ -249,6 +268,7 @@ public class SendQuoteLinesToBTPQueueable implements Queueable, Database.AllowsC
                		Product_SKU__c,
                     PKI_Product_Family__c,
                     CreatedDate,
+                	MOQ__c,//new
                 	Product_Code__c,
 					Charge_Type__c,
                     SBQQ__Quantity__c,
@@ -565,6 +585,11 @@ for (String siteName : siteNames) {
                     'Quantity',
                     ql.SBQQ__Quantity__c
                 );
+                    writeMOQ(
+                gen,
+                'MOQ',
+                ql.MOQ__c
+            ); //new
 
                 writeNumberOrNull(
                     gen,
@@ -583,6 +608,7 @@ for (String siteName : siteNames) {
                     'SpecialPrice',
                     ql.SBQQ__SpecialPrice__c
                 );
+    	  
                 
                  /* ===== DISCOUNT ===== */
                       if (
@@ -627,49 +653,60 @@ for (String siteName : siteNames) {
             }
             }
 
-                /* ===== TIER PRICING ===== */
+               /* ===== TIER PRICING ===== */
 
-                gen.writeFieldName('TierPricing');
+gen.writeFieldName('TierPricing');
+gen.writeStartArray();
 
-                gen.writeStartArray();
+addTier(
+    gen,
+    lineBase + 1,
+    ql.Quantity_2__c,
+    ql.SBQQ__Quantity__c != null
+        ? ql.SBQQ__Quantity__c + 1
+        : null,
+    ql.List_Unit_Price_2_Approved__c,
+    ql.Price_2__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 1,
-                    ql.Quantity_2__c,
-                    ql.List_Unit_Price_2_Approved__c,
-                    ql.Price_2__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+addTier(
+    gen,
+    lineBase + 2,
+    ql.Quantity_3__c,
+    ql.Quantity_2__c != null
+        ? ql.Quantity_2__c + 1
+        : null,
+    ql.List_Unit_Price_3_Approved__c,
+    ql.Price_3__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 2,
-                    ql.Quantity_3__c,
-                    ql.List_Unit_Price_3_Approved__c,
-                    ql.Price_3__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+addTier(
+    gen,
+    lineBase + 3,
+    ql.Quantity_4__c,
+    ql.Quantity_3__c != null
+        ? ql.Quantity_3__c + 1
+        : null,
+    ql.List_Unit_Price_4_Approved__c,
+    ql.Price_4__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 3,
-                    ql.Quantity_4__c,
-                    ql.List_Unit_Price_4_Approved__c,
-                    ql.Price_4__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
+addTier(
+    gen,
+    lineBase + 4,
+    ql.Quantity_5__c,
+    ql.Quantity_4__c != null
+        ? ql.Quantity_4__c + 1
+        : null,
+    ql.List_Unit_Price_5_Approved__c,
+    ql.Price_5__c,
+    ql.SBQQ__Quote__r.Fuel_Surcharge__c
+);
 
-                addTier(
-                    gen,
-                    lineBase + 4,
-                    ql.Quantity_5__c,
-                    ql.List_Unit_Price_5_Approved__c,
-                    ql.Price_5__c,
-                    ql.SBQQ__Quote__r.Fuel_Surcharge__c
-                );
-    
-                gen.writeEndArray();// TierPricing
+gen.writeEndArray(); // TierPricing
 
                 gen.writeEndObject();// Quote Line
 
