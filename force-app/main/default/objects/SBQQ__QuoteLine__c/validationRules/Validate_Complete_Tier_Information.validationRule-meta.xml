@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Complete_Tier_Information</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    /* Main Line */
+    AND(
+        NOT(ISBLANK(SBQQ__Quantity__c)),
+        OR(
+            ISBLANK(SBQQ__ListPrice__c),
+            ISBLANK(Forecasted_Gross_Margin__c)
+        )
+    ),
+
+    /* Tier 2 */
+    AND(
+        NOT(ISBLANK(Quantity_2__c)),
+        OR(
+            ISBLANK(Price_2__c),
+            ISBLANK(Forecasted_Gross_Margin_2__c)
+        )
+    ),
+
+    /* Tier 3 */
+    AND(
+        NOT(ISBLANK(Quantity_3__c)),
+        OR(
+            ISBLANK(Price_3__c),
+            ISBLANK(Forecasted_Gross_Margin_3__c)
+        )
+    ),
+
+    /* Tier 4 */
+    AND(
+        NOT(ISBLANK(Quantity_4__c)),
+        OR(
+            ISBLANK(Price_4__c),
+            ISBLANK(Forecasted_Gross_Margin_4__c)
+        )
+    ),
+
+    /* Tier 5 */
+    AND(
+        NOT(ISBLANK(Quantity_5__c)),
+        OR(
+            ISBLANK(Price_5__c),
+            ISBLANK(Forecasted_Gross_Margin_5__c)
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Please provide the corresponding List Price and Gross Margin for the main line, and Price and Gross Margin for every populated quantity tier.</errorMessage>
+</ValidationRule>

@@ -18,6 +18,22 @@
             <targetReference>Add_App_Rule_In_Collection</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Chain_Count</name>
+        <label>Chain Count</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>chaincount</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_for_Sub_Family</targetReference>
+        </connector>
+    </assignments>
     <collectionFilterCriteria>
         <name>AppRuleRecord</name>
         <dataType>SObject</dataType>
@@ -71,6 +87,56 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Chain_On_site_basis</name>
+        <label>Chain On site basis</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_PM_Approval_Rule</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>On_site_Basis</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Copy_1_of_Get_Approval_Chian</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Approval_Chian_based_on_Site_Basis</targetReference>
+            </connector>
+            <label>On site Basis</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Subfamily_on_Chian</name>
+        <label>Check Subfamily on Chian</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Approval_Chian_based_on_Product_Line</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Subfamily_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>chaincount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Get_Approval_Chian</targetReference>
+            </connector>
+            <label>Subfamily Found ?</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>COA_Threshold_check</name>
         <label>COA Threshold check</label>
         <locationX>0</locationX>
@@ -90,7 +156,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Approval_Chian</targetReference>
+                <targetReference>Get_Approval_Chains</targetReference>
             </connector>
             <label>Delusive Threshold</label>
         </rules>
@@ -108,7 +174,7 @@
             <name>Delusive</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Forecasted_Gross_Margin__c</leftValueReference>
+                <leftValueReference>MinGMValue</leftValueReference>
                 <operator>LessThan</operator>
                 <rightValue>
                     <elementReference>Get_COA_Threshold_metadata.Threshold__c</elementReference>
@@ -220,6 +286,7 @@
             <label>Yes</label>
         </rules>
     </decisions>
+    <description>Base</description>
     <ends>
         <name>END_ELEMENT_2</name>
         <locationX>0</locationX>
@@ -237,10 +304,34 @@
     </ends>
     <environments>Default</environments>
     <formulas>
+        <name>MinGMValue</name>
+        <dataType>Number</dataType>
+        <expression>MIN(
+    BLANKVALUE({!$Record.Forecasted_Gross_Margin__c}, 999999999),
+    BLANKVALUE({!$Record.Forecasted_Gross_Margin_2__c}, 999999999),
+    BLANKVALUE({!$Record.Forecasted_Gross_Margin_3__c}, 999999999),
+    BLANKVALUE({!$Record.Forecasted_Gross_Margin_4__c}, 999999999),
+    BLANKVALUE({!$Record.Forecasted_Gross_Margin_5__c}, 999999999)
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
         <name>NextSetpApprovalSetup</name>
         <dataType>Number</dataType>
         <expression>{!Get_Approvals_of_Quote.sbaa__Rule__r.Group_Identification__c}+1</expression>
         <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>SiteCheck</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    TRIM($Record.Excelitas_Site__r.Name),
+    &quot;ESG Optics&quot;, $Record.Excelitas_Site_Country__c,
+    &quot;ESG L&amp;D&quot;, $Record.Excelitas_Site_Country__c,
+    &quot;Manila&quot;, $Record.Excelitas_Site_Country__c,
+    &quot;Batam&quot;, $Record.Excelitas_Site_Country__c,
+    $Record.Excelitas_Site__r.Name
+)</expression>
     </formulas>
     <interviewLabel>Escalation Margin Approvals Setup {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Escalation Margin Approvals Setup</label>
@@ -256,6 +347,20 @@
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Get_Quotes_PM_Approval</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Check_for_Sub_Family</name>
+        <label>Check for Sub Family</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Approval_Chains</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Chain_Count</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Check_Subfamily_on_Chian</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -278,8 +383,71 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>Get_Approval_Chian</name>
-        <label>Get Approval Chian</label>
+        <name>Copy_1_of_Get_Approval_Chian</name>
+        <label>Get Approval Chian based on Sub family</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Chain_On_site_basis</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>sbaa__TargetObject__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SBQQ__Quote__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Product_Family__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.PKI_Product_Family__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Product_SubFamily__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Product_Sub_Family__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>sbaa__ApprovalChain__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Approval_Chains</name>
+        <label>Get Approval Chains</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_for_Sub_Family</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>sbaa__TargetObject__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SBQQ__Quote__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Product_Family__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.PKI_Product_Family__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>sbaa__ApprovalChain__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Approval_Chian_based_on_Product_Line</name>
+        <label>Get Approval Chian based on Product Line</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
@@ -295,10 +463,45 @@
             </value>
         </filters>
         <filters>
-            <field>Name</field>
+            <field>Excelitas_Product_Family__c</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.PKI_Product_Family__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>sbaa__ApprovalChain__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Approval_Chian_based_on_Site_Basis</name>
+        <label>Get Approval Chian based on Site Basis</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_PM_Approval_Rule</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>sbaa__TargetObject__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SBQQ__Quote__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Product_Family__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.PKI_Product_Family__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>Contains</operator>
+            <value>
+                <elementReference>SiteCheck</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -314,7 +517,7 @@
         <connector>
             <targetReference>Update_Next_Approval_Step_for_Margin</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND ( 2 OR 3 OR 4)</filterLogic>
         <filters>
             <field>Quote__c</field>
             <operator>EqualTo</operator>
@@ -326,7 +529,21 @@
             <field>sbaa__ApprovalChain__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Get_Approval_Chian.Id</elementReference>
+                <elementReference>Get_Approval_Chian_based_on_Product_Line.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>sbaa__ApprovalChain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Approval_Chian.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>sbaa__ApprovalChain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Approval_Chian_based_on_Site_Basis.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -407,12 +624,12 @@
         <connector>
             <targetReference>Add_App_Rule_In_Collection</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>(1 OR 3 OR 4 ) AND 2</filterLogic>
         <filters>
             <field>sbaa__ApprovalChain__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Get_Approval_Chian.Id</elementReference>
+                <elementReference>Get_Approval_Chian_based_on_Product_Line.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -420,6 +637,20 @@
             <operator>Contains</operator>
             <value>
                 <stringValue>PM</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>sbaa__ApprovalChain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Approval_Chian.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>sbaa__ApprovalChain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Approval_Chian_based_on_Site_Basis.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -437,19 +668,12 @@
         <connector>
             <targetReference>Approved_By_PM</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>(1 AND 2 AND 3) AND (4 OR 5)</filterLogic>
         <filters>
             <field>Quote__c</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.SBQQ__Quote__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>sbaa__ApprovalChain__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Approval_Chian.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -464,6 +688,20 @@
             <operator>In</operator>
             <value>
                 <elementReference>PMRuleCollection</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>sbaa__ApprovalChain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Approval_Chian_based_on_Product_Line.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>sbaa__ApprovalChain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Approval_Chian.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -507,9 +745,44 @@
         <connector>
             <targetReference>Is_Asia_s_Under_Approval_Quote</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Nirvana_GM_Line__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <filters>
             <field>Forecasted_Gross_Margin__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_2__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_3__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_4__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_5__c</field>
             <operator>IsChanged</operator>
             <value>
                 <booleanValue>true</booleanValue>
@@ -526,6 +799,17 @@
         <isCollection>true</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>chaincount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>PMRule</name>
