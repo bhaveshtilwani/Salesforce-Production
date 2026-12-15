@@ -2,22 +2,6 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>63.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <assignments>
-        <name>Assign_Next_Approval_Step</name>
-        <label>Assign Next Approval Step</label>
-        <locationX>1018</locationX>
-        <locationY>1475</locationY>
-        <assignmentItems>
-            <assignToReference>Iterate_Dilutive_Lines.Next_Approval_Step_for_Margin__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>AssignNextAppStep</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Iterate_Dilutive_Lines</targetReference>
-        </connector>
-    </assignments>
     <customErrors>
         <name>Gross_Margin_Required_per_Quote_Line</name>
         <label>Gross Margin Required per Quote Line</label>
@@ -27,40 +11,15 @@
             <targetReference>END_ELEMENT_2</targetReference>
         </connector>
         <customErrorMessages>
-            <errorMessage>Please ensure that Gross Margin is populated for each Quote Line before approving this Approval.</errorMessage>
+            <errorMessage>Please provide the Gross Margin for the main line and each populated quantity tier of the {!Get_non_GM_Lines.PKI_Product_Family__c} product family.</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
     <decisions>
-        <name>Check_Dilutive_Gm_Lines</name>
-        <label>Check Dilutive Gm Lines</label>
-        <locationX>1062</locationX>
-        <locationY>1259</locationY>
-        <defaultConnector>
-            <targetReference>END_ELEMENT_7</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
-        <rules>
-            <name>Dilutive_GM</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Dilutive_GM_Lines</leftValueReference>
-                <operator>IsEmpty</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Iterate_Dilutive_Lines</targetReference>
-            </connector>
-            <label>Dilutive GM</label>
-        </rules>
-    </decisions>
-    <decisions>
         <description>Indicates whether the bypass mechanism is active for this process. When enabled, certain validations or automation rules are skipped to allow exceptional processing or troubleshooting scenarios</description>
         <name>If_Bypass_Enabled</name>
         <label>If Bypass Enabled?</label>
-        <locationX>534</locationX>
+        <locationX>446</locationX>
         <locationY>395</locationY>
         <defaultConnector>
             <targetReference>Status_is_Requested_Or_Approved</targetReference>
@@ -85,7 +44,7 @@
     <decisions>
         <name>Is_This_Nirvana_Quote</name>
         <label>Is This Nirvana Quote</label>
-        <locationX>1139</locationX>
+        <locationX>908</locationX>
         <locationY>611</locationY>
         <defaultConnector>
             <targetReference>END_ELEMENT_1</targetReference>
@@ -110,15 +69,15 @@
     <decisions>
         <name>Lines_Without_GM_And_Approver_is_PM</name>
         <label>Lines Without GM And Approver is PM</label>
-        <locationX>820</locationX>
+        <locationX>710</locationX>
         <locationY>827</locationY>
         <defaultConnector>
-            <targetReference>Get_Product_Family_COA_Threshold</targetReference>
+            <targetReference>END_ELEMENT_9</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Yes</name>
-            <conditionLogic>1 AND (2 OR 4) AND 3</conditionLogic>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
             <conditions>
                 <leftValueReference>Get_non_GM_Lines</leftValueReference>
                 <operator>IsNull</operator>
@@ -131,13 +90,6 @@
                 <operator>Contains</operator>
                 <rightValue>
                     <stringValue>PM</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Quote__r.Has_Bypass_Site__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -156,7 +108,7 @@
     <decisions>
         <name>Status_is_Requested_Or_Approved</name>
         <label>Status is Requested Or Approved</label>
-        <locationX>1018</locationX>
+        <locationX>842</locationX>
         <locationY>503</locationY>
         <defaultConnector>
             <targetReference>END_ELEMENT_6</targetReference>
@@ -196,7 +148,7 @@
     <description>It checks if the &apos;Approval Status&apos; is changed to &quot;Requested&quot; when met Updates the &apos;Requested Date&apos; to &quot;Now&quot;.</description>
     <ends>
         <name>END_ELEMENT_1</name>
-        <locationX>1458</locationX>
+        <locationX>1106</locationX>
         <locationY>719</locationY>
     </ends>
     <ends>
@@ -210,32 +162,21 @@
         <locationY>503</locationY>
     </ends>
     <ends>
-        <name>END_ELEMENT_4</name>
-        <locationX>930</locationX>
-        <locationY>1667</locationY>
-    </ends>
-    <ends>
         <name>END_ELEMENT_5</name>
         <locationX>314</locationX>
         <locationY>719</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_6</name>
-        <locationX>1722</locationX>
+        <locationX>1370</locationX>
         <locationY>611</locationY>
     </ends>
     <ends>
-        <name>END_ELEMENT_7</name>
-        <locationX>1194</locationX>
-        <locationY>1367</locationY>
+        <name>END_ELEMENT_9</name>
+        <locationX>842</locationX>
+        <locationY>935</locationY>
     </ends>
     <environments>Default</environments>
-    <formulas>
-        <name>AssignNextAppStep</name>
-        <dataType>Number</dataType>
-        <expression>{!Gel_Top_Related_Chain_Approval.sbaa__Rule__r.Group_Identification__c}+1</expression>
-        <scale>0</scale>
-    </formulas>
     <formulas>
         <name>UpdatetoNow</name>
         <dataType>DateTime</dataType>
@@ -243,20 +184,6 @@
     </formulas>
     <interviewLabel>Approval Request - Upon Requested {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Approval Request - Upon Requested</label>
-    <loops>
-        <name>Iterate_Dilutive_Lines</name>
-        <label>Iterate Dilutive Lines</label>
-        <locationX>930</locationX>
-        <locationY>1367</locationY>
-        <collectionReference>Dilutive_GM_Lines</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Assign_Next_Approval_Step</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>END_ELEMENT_4</targetReference>
-        </noMoreValuesConnector>
-    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -271,68 +198,10 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>Dilutive_GM_Lines</name>
-        <label>Dilutive GM Lines</label>
-        <locationX>1062</locationX>
-        <locationY>1043</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Gel_Top_Related_Chain_Approval</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>SBQQ__Quote__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Quote__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Forecasted_Gross_Margin__c</field>
-            <operator>LessThan</operator>
-            <value>
-                <elementReference>Get_Product_Family_COA_Threshold.Threshold__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Next_Approval_Step_for_Margin__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>SBQQ__QuoteLine__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Gel_Top_Related_Chain_Approval</name>
-        <label>Gel Top Related Chain Approval</label>
-        <locationX>1062</locationX>
-        <locationY>1151</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Check_Dilutive_Gm_Lines</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Quote__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Quote__c</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>sbaa__Approval__c</object>
-        <sortField>sbaa__ApprovalStep__c</sortField>
-        <sortOrder>Desc</sortOrder>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <description>This record determines whether bypassing standard validations or logic is permitted.</description>
         <name>Get_Bypass_Record</name>
         <label>Get Bypass Record</label>
-        <locationX>534</locationX>
+        <locationX>446</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -353,13 +222,13 @@
     <recordLookups>
         <name>Get_non_GM_Lines</name>
         <label>Get non GM Lines</label>
-        <locationX>820</locationX>
+        <locationX>710</locationX>
         <locationY>719</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Lines_Without_GM_And_Approver_is_PM</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND 12 AND ((2 AND 3) OR (4 AND 5) OR (6 AND 7) OR (8 AND 9) OR (10 AND 11)) AND (13 OR 14 OR 15)</filterLogic>
         <filters>
             <field>SBQQ__Quote__c</field>
             <operator>EqualTo</operator>
@@ -374,29 +243,99 @@
                 <booleanValue>true</booleanValue>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>SBQQ__QuoteLine__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Get_Product_Family_COA_Threshold</name>
-        <label>Get Product Family COA Threshold</label>
-        <locationX>1062</locationX>
-        <locationY>935</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Dilutive_GM_Lines</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
         <filters>
-            <field>Product_Line__c</field>
+            <field>SBQQ__Quantity__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_2__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_2__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_3__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_3__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_4__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_4__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_5__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_5__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>PKI_Product_Family__c</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.sbaa__ApprovalChain__r.Excelitas_Product_Family__c</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG L&amp;D</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG Optics</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Shenzhen</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>COA_Threshold__mdt</object>
+        <object>SBQQ__QuoteLine__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -417,7 +356,7 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>408</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Bypass_Record</targetReference>
