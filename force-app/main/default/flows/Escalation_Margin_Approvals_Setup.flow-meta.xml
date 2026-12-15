@@ -54,7 +54,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>END_ELEMENT_7</targetReference>
+            <targetReference>END_ELEMENT_1</targetReference>
         </connector>
         <customErrorMessages>
             <errorMessage>PM Approved GM Already.</errorMessage>
@@ -167,7 +167,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>END_ELEMENT_7</targetReference>
+            <targetReference>END_ELEMENT_3</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -228,7 +228,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>END_ELEMENT_7</targetReference>
+            <targetReference>END_ELEMENT_6</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -258,7 +258,7 @@
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Yes</name>
-            <conditionLogic>and</conditionLogic>
+            <conditionLogic>1 AND 2 AND ((3 OR 4 OR 5) AND 6)</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.SBQQ__Quote__r.SBQQ__Status__c</leftValueReference>
                 <operator>EqualTo</operator>
@@ -271,6 +271,27 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Pending</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Excelitas_Siteformula__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ESG L&amp;D</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Excelitas_Siteformula__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ESG Optics</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Excelitas_Siteformula__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Shenzhen</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -288,12 +309,32 @@
     </decisions>
     <description>Base</description>
     <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
         <name>END_ELEMENT_2</name>
         <locationX>0</locationX>
         <locationY>0</locationY>
     </ends>
     <ends>
+        <name>END_ELEMENT_3</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
         <name>END_ELEMENT_4</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_5</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_6</name>
         <locationX>0</locationX>
         <locationY>0</locationY>
     </ends>
@@ -732,7 +773,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>END_ELEMENT_7</targetReference>
+            <targetReference>END_ELEMENT_5</targetReference>
         </connector>
         <inputAssignments>
             <field>Next_Approval_Step_for_Margin__c</field>
