@@ -1129,6 +1129,28 @@
         <connector>
             <targetReference>END_ELEMENT_20</targetReference>
         </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG L&amp;D</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG Optics</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Shenzhen</stringValue>
+            </value>
+        </filters>
         <inputAssignments>
             <field>Nirvana_GM_Line__c</field>
             <value>
@@ -1337,7 +1359,7 @@
         </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <name>StandardPriceBook</name>
         <dataType>String</dataType>
