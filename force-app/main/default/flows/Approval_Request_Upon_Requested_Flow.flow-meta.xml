@@ -6,12 +6,12 @@
         <name>Gross_Margin_Required_per_Quote_Line</name>
         <label>Gross Margin Required per Quote Line</label>
         <locationX>578</locationX>
-        <locationY>827</locationY>
+        <locationY>935</locationY>
         <connector>
-            <targetReference>END_ELEMENT_4</targetReference>
+            <targetReference>END_ELEMENT_2</targetReference>
         </connector>
         <customErrorMessages>
-            <errorMessage>Please ensure that Gross Margin is populated for each Quote Line before approving this Approval.</errorMessage>
+            <errorMessage>Please provide the Gross Margin for the main line and each populated quantity tier of the {!Get_non_GM_Lines.PKI_Product_Family__c} product family.</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
@@ -19,7 +19,7 @@
         <description>Indicates whether the bypass mechanism is active for this process. When enabled, certain validations or automation rules are skipped to allow exceptional processing or troubleshooting scenarios</description>
         <name>If_Bypass_Enabled</name>
         <label>If Bypass Enabled?</label>
-        <locationX>358</locationX>
+        <locationX>446</locationX>
         <locationY>395</locationY>
         <defaultConnector>
             <targetReference>Status_is_Requested_Or_Approved</targetReference>
@@ -42,17 +42,42 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Is_This_Nirvana_Quote</name>
+        <label>Is This Nirvana Quote</label>
+        <locationX>908</locationX>
+        <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Nirvana_Quote</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Quote__r.Has_Bypass_Site__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_non_GM_Lines</targetReference>
+            </connector>
+            <label>Nirvana Quote</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Lines_Without_GM_And_Approver_is_PM</name>
         <label>Lines Without GM And Approver is PM</label>
         <locationX>710</locationX>
-        <locationY>719</locationY>
+        <locationY>827</locationY>
         <defaultConnector>
-            <targetReference>END_ELEMENT_4</targetReference>
+            <targetReference>END_ELEMENT_9</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Yes</name>
-            <conditionLogic>and</conditionLogic>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
             <conditions>
                 <leftValueReference>Get_non_GM_Lines</leftValueReference>
                 <operator>IsNull</operator>
@@ -68,10 +93,10 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.Quote__r.Has_Bypass_Site__c</leftValueReference>
+                <leftValueReference>$Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <stringValue>P3-Product Manager</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -83,7 +108,7 @@
     <decisions>
         <name>Status_is_Requested_Or_Approved</name>
         <label>Status is Requested Or Approved</label>
-        <locationX>666</locationX>
+        <locationX>842</locationX>
         <locationY>503</locationY>
         <defaultConnector>
             <targetReference>END_ELEMENT_6</targetReference>
@@ -115,21 +140,26 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_non_GM_Lines</targetReference>
+                <targetReference>Is_This_Nirvana_Quote</targetReference>
             </connector>
             <label>Approved</label>
         </rules>
     </decisions>
     <description>It checks if the &apos;Approval Status&apos; is changed to &quot;Requested&quot; when met Updates the &apos;Requested Date&apos; to &quot;Now&quot;.</description>
     <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>1106</locationX>
+        <locationY>719</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_2</name>
+        <locationX>578</locationX>
+        <locationY>1043</locationY>
+    </ends>
+    <ends>
         <name>END_ELEMENT_3</name>
         <locationX>50</locationX>
         <locationY>503</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_4</name>
-        <locationX>710</locationX>
-        <locationY>1019</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_5</name>
@@ -138,8 +168,13 @@
     </ends>
     <ends>
         <name>END_ELEMENT_6</name>
-        <locationX>1018</locationX>
+        <locationX>1370</locationX>
         <locationY>611</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_9</name>
+        <locationX>842</locationX>
+        <locationY>935</locationY>
     </ends>
     <environments>Default</environments>
     <formulas>
@@ -166,7 +201,7 @@
         <description>This record determines whether bypassing standard validations or logic is permitted.</description>
         <name>Get_Bypass_Record</name>
         <label>Get Bypass Record</label>
-        <locationX>358</locationX>
+        <locationX>446</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -188,12 +223,12 @@
         <name>Get_non_GM_Lines</name>
         <label>Get non GM Lines</label>
         <locationX>710</locationX>
-        <locationY>611</locationY>
+        <locationY>719</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Lines_Without_GM_And_Approver_is_PM</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND 12 AND ((2 AND 3) OR (4 AND 5) OR (6 AND 7) OR (8 AND 9) OR (10 AND 11)) AND (13 OR 14 OR 15)</filterLogic>
         <filters>
             <field>SBQQ__Quote__c</field>
             <operator>EqualTo</operator>
@@ -202,17 +237,101 @@
             </value>
         </filters>
         <filters>
-            <field>PKI_Product_Family__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.sbaa__ApprovalChain__r.Name</elementReference>
-            </value>
-        </filters>
-        <filters>
             <field>Forecasted_Gross_Margin__c</field>
             <operator>IsNull</operator>
             <value>
                 <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__Quantity__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_2__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_2__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_3__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_3__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_4__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_4__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forecasted_Gross_Margin_5__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Quantity_5__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>PKI_Product_Family__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.sbaa__ApprovalChain__r.Excelitas_Product_Family__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG L&amp;D</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG Optics</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Shenzhen</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -237,7 +356,7 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>232</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Bypass_Record</targetReference>
@@ -255,4 +374,12 @@
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>QuoteLines</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>SBQQ__QuoteLine__c</objectType>
+    </variables>
 </Flow>
