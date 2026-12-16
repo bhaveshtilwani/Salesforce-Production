@@ -74439,13 +74439,6 @@
         <layout>Nirvana_CountryRegion_Key__mdt-Nirvana CountryRegion Key Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Opportunity-Excelitas 2017 Opp Layout</layout>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Opportunity-Curing and Drying</layout>
-        <recordType>Opportunity.ALS</recordType>
-    </layoutAssignments>
-    <layoutAssignments>
         <layout>Opportunity-Design Child Layout</layout>
         <recordType>Opportunity.Child_Design</recordType>
     </layoutAssignments>
@@ -74466,12 +74459,12 @@
         <recordType>Opportunity.Design_w_Product</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Opportunity-Lumen Data</layout>
-        <recordType>Opportunity.Lumen_Data</recordType>
+        <layout>Opportunity-Excelitas Sales Opp Layout</layout>
+        <recordType>Opportunity.Excelitas_Sales_Opportunity</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Opportunity-Excelitas 2017 Opp Layout</layout>
-        <recordType>Opportunity.NPI_Opportunity</recordType>
+        <layout>Opportunity-Lumen Data</layout>
+        <recordType>Opportunity.Lumen_Data</recordType>
     </layoutAssignments>
     <layoutAssignments>
         <layout>Opportunity-Nobelight</layout>
@@ -74488,10 +74481,6 @@
     <layoutAssignments>
         <layout>Opportunity-RMA Opportunity Layout</layout>
         <recordType>Opportunity.Quoted_for_Service_Repair</recordType>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Opportunity-SEMI EMEA OPP</layout>
-        <recordType>Opportunity.Semi_Opportunity</recordType>
     </layoutAssignments>
     <layoutAssignments>
         <layout>OpportunityContactRole-Prospect Contact Role Layout</layout>
@@ -81758,13 +81747,18 @@
     </recordTypeVisibilities>
     <recordTypeVisibilities>
         <default>false</default>
+        <recordType>Opportunity.Excelitas_Sales_Opportunity</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
         <recordType>Opportunity.Lumen_Data</recordType>
         <visible>false</visible>
     </recordTypeVisibilities>
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Opportunity.NPI_Opportunity</recordType>
-        <visible>true</visible>
+        <visible>false</visible>
     </recordTypeVisibilities>
     <recordTypeVisibilities>
         <default>false</default>
@@ -81784,7 +81778,7 @@
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Opportunity.Semi_Opportunity</recordType>
-        <visible>true</visible>
+        <visible>false</visible>
     </recordTypeVisibilities>
     <recordTypeVisibilities>
         <default>false</default>
