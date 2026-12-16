@@ -74440,13 +74440,6 @@
     </layoutAssignments>
     <layoutAssignments>
         <layout>Opportunity-Excelitas 2017 Opp Layout</layout>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Opportunity-Curing and Drying</layout>
-        <recordType>Opportunity.ALS</recordType>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Opportunity-Excelitas 2017 Opp Layout</layout>
         <recordType>Opportunity.Child_Design</recordType>
     </layoutAssignments>
     <layoutAssignments>
@@ -74470,10 +74463,6 @@
         <recordType>Opportunity.Lumen_Data</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Opportunity-Excelitas 2017 Opp Layout</layout>
-        <recordType>Opportunity.NPI_Opportunity</recordType>
-    </layoutAssignments>
-    <layoutAssignments>
         <layout>Opportunity-Nobelight</layout>
         <recordType>Opportunity.Noblelight</recordType>
     </layoutAssignments>
@@ -74488,10 +74477,6 @@
     <layoutAssignments>
         <layout>Opportunity-RMA Opportunity Layout</layout>
         <recordType>Opportunity.Quoted_for_Service_Repair</recordType>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Opportunity-SEMI EMEA OPP</layout>
-        <recordType>Opportunity.Semi_Opportunity</recordType>
     </layoutAssignments>
     <layoutAssignments>
         <layout>OpportunityContactRole-Prospect Contact Role Layout</layout>
@@ -82775,6 +82760,11 @@
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Opportunity.Design_w_Product</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Opportunity.Excelitas_Sales_Opportunity</recordType>
         <visible>false</visible>
     </recordTypeVisibilities>
     <recordTypeVisibilities>
