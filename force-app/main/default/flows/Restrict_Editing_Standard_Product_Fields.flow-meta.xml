@@ -210,7 +210,7 @@
                 <leftValueReference>$User.Email</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>nate.kemp@excelitas.com.invalid</stringValue>
+                    <stringValue>nate.kemp@excelitas.com</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -300,5 +300,5 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Obsolete</status>
+    <status>Active</status>
 </Flow>
