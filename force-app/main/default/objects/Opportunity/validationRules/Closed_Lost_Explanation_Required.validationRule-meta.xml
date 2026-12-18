@@ -3,16 +3,11 @@
     <fullName>Closed_Lost_Explanation_Required</fullName>
     <active>true</active>
     <errorConditionFormula>AND(
-ISCHANGED(StageName),
 OR(
 ISPICKVAL(StageName, &quot;Closed Lost&quot;),
-CONTAINS(TEXT(StageName), &quot;Other&quot;)
+Opportunity_Status__c = &quot;Closed Lost&quot;
 ),
-OR(
-$RecordType.DeveloperName = &quot;NPI_Opportunity&quot;,
-$RecordType.DeveloperName = &quot;Semi_Opportunity&quot;,
-$RecordType.DeveloperName = &quot;ALS&quot;
-),
+$RecordType.DeveloperName = &quot;Excelitas_Sales_Opportunity&quot;,
 ISBLANK(Closed_Lost_Explanation__c)
 )</errorConditionFormula>
     <errorDisplayField>Closed_Lost_Explanation__c</errorDisplayField>
