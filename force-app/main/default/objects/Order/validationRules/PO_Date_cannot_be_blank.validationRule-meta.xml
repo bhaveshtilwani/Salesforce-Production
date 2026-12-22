@@ -3,7 +3,10 @@
     <fullName>PO_Date_cannot_be_blank</fullName>
     <active>true</active>
     <description>PO Date must be filled in</description>
-    <errorConditionFormula>ISBLANK(PoDate)</errorConditionFormula>
+    <errorConditionFormula>AND(
+    ISBLANK(PoDate),
+    $RecordType.DeveloperName &lt;&gt; &quot;SAP_Order_Confirmation&quot;
+)</errorConditionFormula>
     <errorDisplayField>PoDate</errorDisplayField>
     <errorMessage>PO Date cannot be blank</errorMessage>
 </ValidationRule>
