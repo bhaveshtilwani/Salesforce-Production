@@ -369,7 +369,7 @@
                 <identifier>RecordDays_to_Close_Date_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.CreatedBy.Username}</leftValue>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
                         <operator>NE</operator>
                     </criteria>
                 </visibilityRule>
@@ -748,7 +748,7 @@
                         <rightValue>Integrated Optronics &amp; Avionics</rightValue>
                     </criteria>
                     <criteria>
-                        <leftValue>{!Record.CreatedBy.Username}</leftValue>
+                        <leftValue>{!Record.Prospect_18_ID__c}</leftValue>
                         <operator>NE</operator>
                     </criteria>
                 </visibilityRule>
