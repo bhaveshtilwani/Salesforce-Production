@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Complete_Tier_Information</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+/* Main Line */
+AND(
+NOT(ISBLANK(SBQQ__Quantity__c)),
+ISBLANK(SBQQ__ListPrice__c)
+),
+
+/* Tier 2 */
+AND(
+NOT(ISBLANK(Quantity_2__c)),
+ISBLANK(Price_2__c)
+),
+
+/* Tier 3 */
+AND(
+NOT(ISBLANK(Quantity_3__c)),
+ISBLANK(Price_3__c)
+),
+
+/* Tier 4 */
+AND(
+NOT(ISBLANK(Quantity_4__c)),
+ISBLANK(Price_4__c)
+),
+
+/* Tier 5 */
+AND(
+NOT(ISBLANK(Quantity_5__c)),
+ISBLANK(Price_5__c)
+)
+)</errorConditionFormula>
+    <errorMessage>Please enter the Price for each Quantity tier before saving the Quote Line.</errorMessage>
+</ValidationRule>

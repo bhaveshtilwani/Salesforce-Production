@@ -272,7 +272,7 @@
             <label>Created</label>
         </rules>
     </decisions>
-    <description>Flow is used to provide functionality for Quote Lines during creation or cloning and allowing the lines to follow the standard quote process.</description>
+    <description>Flow is used to provide functionality for Quote Lines during creation or cloning and allowing the lines to follow the standard quote process.COA</description>
     <ends>
         <name>END_ELEMENT_5</name>
         <locationX>50</locationX>
@@ -593,10 +593,13 @@
             <targetReference>Is_Controlled_for_Export</targetReference>
         </connector>
         <inputAssignments>
-            <field>Forecasted_Gross_Margin__c</field>
+            <field>Next_Approval_Step_for_Margin__c</field>
         </inputAssignments>
         <inputAssignments>
-            <field>Next_Approval_Step_for_Margin__c</field>
+            <field>Nirvana_GM_Line__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
         </inputAssignments>
         <inputAssignments>
             <field>Pre_Nirvana_QL_Sync_to_ERP__c</field>

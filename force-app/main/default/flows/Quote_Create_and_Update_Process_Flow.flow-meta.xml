@@ -84,7 +84,7 @@
         <description>Indicates whether the bypass mechanism is active for this process. When enabled, certain validations or automation rules are skipped to allow exceptional processing or troubleshooting scenarios</description>
         <name>If_Bypass_Is_Enabled</name>
         <label>If Bypass Is Enabled</label>
-        <locationX>1976</locationX>
+        <locationX>2008</locationX>
         <locationY>384</locationY>
         <defaultConnector>
             <targetReference>Is_Clone</targetReference>
@@ -110,7 +110,7 @@
         <description>If this is clone, then goes to the next step.</description>
         <name>Is_Clone</name>
         <label>Is Clone</label>
-        <locationX>2174</locationX>
+        <locationX>2206</locationX>
         <locationY>492</locationY>
         <defaultConnector>
             <targetReference>END_ELEMENT_13</targetReference>
@@ -156,6 +156,31 @@
                 <targetReference>Update_Quote_fields_Clone</targetReference>
             </connector>
             <label>cloned</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_This_Nirvana_Quote</name>
+        <label>Is This Nirvana Quote</label>
+        <locationX>446</locationX>
+        <locationY>3072</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_20</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Nirvana_Quote</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Has_Bypass_Site__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Nirvana_GM_Lines</targetReference>
+            </connector>
+            <label>Nirvana Quote</label>
         </rules>
     </decisions>
     <decisions>
@@ -427,17 +452,17 @@
     </ends>
     <ends>
         <name>END_ELEMENT_12</name>
-        <locationX>1778</locationX>
+        <locationX>1810</locationX>
         <locationY>492</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_13</name>
-        <locationX>2306</locationX>
+        <locationX>2338</locationX>
         <locationY>600</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_14</name>
-        <locationX>1514</locationX>
+        <locationX>1546</locationX>
         <locationY>2964</locationY>
     </ends>
     <ends>
@@ -447,28 +472,28 @@
     </ends>
     <ends>
         <name>END_ELEMENT_16</name>
-        <locationX>2042</locationX>
+        <locationX>2074</locationX>
         <locationY>708</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_17</name>
-        <locationX>722</locationX>
+        <locationX>754</locationX>
         <locationY>3396</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_18</name>
-        <locationX>986</locationX>
+        <locationX>1018</locationX>
         <locationY>3180</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_19</name>
-        <locationX>1250</locationX>
+        <locationX>1282</locationX>
         <locationY>3180</locationY>
     </ends>
     <ends>
         <name>END_ELEMENT_20</name>
-        <locationX>458</locationX>
-        <locationY>3072</locationY>
+        <locationX>446</locationX>
+        <locationY>3372</locationY>
     </ends>
     <environments>Default</environments>
     <formulas>
@@ -573,7 +598,7 @@
         <description>This record determines whether bypassing standard validations or logic is permitted.</description>
         <name>Get_Bypass_Rec</name>
         <label>Get Bypass Rec</label>
-        <locationX>1976</locationX>
+        <locationX>2008</locationX>
         <locationY>276</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -809,7 +834,7 @@
         <description>Updates related Quote Line records where PM Approved is true and Is Clone is true, setting PM Approved to false.</description>
         <name>is_PM_true</name>
         <label>is PM true</label>
-        <locationX>2042</locationX>
+        <locationX>2074</locationX>
         <locationY>600</locationY>
         <connector>
             <targetReference>END_ELEMENT_16</targetReference>
@@ -834,7 +859,7 @@
         <description>Updates all related Line Items by setting Quote Approved to true.</description>
         <name>Lines</name>
         <label>Lines</label>
-        <locationX>722</locationX>
+        <locationX>754</locationX>
         <locationY>3288</locationY>
         <connector>
             <targetReference>END_ELEMENT_17</targetReference>
@@ -851,7 +876,7 @@
         <description>Updates related Line Items where PM Approved is true, setting PM Approved to false.</description>
         <name>PM_Approved_False</name>
         <label>PM Approved False</label>
-        <locationX>986</locationX>
+        <locationX>1018</locationX>
         <locationY>3072</locationY>
         <connector>
             <targetReference>END_ELEMENT_18</targetReference>
@@ -876,7 +901,7 @@
         <description>Updates related Line Items where PM Approved is true by setting PM Approved to false.</description>
         <name>PM_Approved_To_False</name>
         <label>PM Approved To False</label>
-        <locationX>1250</locationX>
+        <locationX>1282</locationX>
         <locationY>3072</locationY>
         <connector>
             <targetReference>END_ELEMENT_19</targetReference>
@@ -901,7 +926,7 @@
         <description>If conditon is met then the Status field is updated to Approved</description>
         <name>Quote_Status_Approved</name>
         <label>Quote Status Approved</label>
-        <locationX>722</locationX>
+        <locationX>754</locationX>
         <locationY>2964</locationY>
         <connector>
             <targetReference>Show_Non_ITC_Lines</targetReference>
@@ -930,7 +955,7 @@
         <description>Updates the Quote record by setting Status to Draft.</description>
         <name>Quote_Status_Draft</name>
         <label>Quote Status Draft</label>
-        <locationX>1250</locationX>
+        <locationX>1282</locationX>
         <locationY>2964</locationY>
         <connector>
             <targetReference>PM_Approved_To_False</targetReference>
@@ -947,10 +972,10 @@
         <description>IF condition is met than the status field is updated to In Review</description>
         <name>Quote_Status_In_Review</name>
         <label>Quote Status In Review</label>
-        <locationX>458</locationX>
+        <locationX>446</locationX>
         <locationY>2964</locationY>
         <connector>
-            <targetReference>END_ELEMENT_20</targetReference>
+            <targetReference>Is_This_Nirvana_Quote</targetReference>
         </connector>
         <inputAssignments>
             <field>Quote_Submit_date__c</field>
@@ -970,7 +995,7 @@
         <description>Updates the Quote record by setting Status to Rejected.</description>
         <name>Quote_Status_Rejected</name>
         <label>Quote Status Rejected</label>
-        <locationX>986</locationX>
+        <locationX>1018</locationX>
         <locationY>2964</locationY>
         <connector>
             <targetReference>PM_Approved_False</targetReference>
@@ -1021,7 +1046,7 @@
         <description>Updates related Line Items where ITC Status equals ITC Approved, setting PM Approved to true and Hidden to false.</description>
         <name>Show_Approved_ITC_Lines</name>
         <label>Show Approved ITC Lines</label>
-        <locationX>722</locationX>
+        <locationX>754</locationX>
         <locationY>3180</locationY>
         <connector>
             <targetReference>Lines</targetReference>
@@ -1052,7 +1077,7 @@
         <description>Updates all related Line Items where ITC Status is null by setting PM Approved to true and Hidden to false.</description>
         <name>Show_Non_ITC_Lines</name>
         <label>Show Non-ITC Lines</label>
-        <locationX>722</locationX>
+        <locationX>754</locationX>
         <locationY>3072</locationY>
         <connector>
             <targetReference>Show_Approved_ITC_Lines</targetReference>
@@ -1095,6 +1120,44 @@
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Nirvana_GM_Lines</name>
+        <label>Update Nirvana GM Lines</label>
+        <locationX>314</locationX>
+        <locationY>3180</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_20</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG L&amp;D</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ESG Optics</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Excelitas_Siteformula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Shenzhen</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Nirvana_GM_Line__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.SBQQ__LineItems__r</inputReference>
     </recordUpdates>
     <recordUpdates>
         <description>Update New Quote as Primary and Existing Primary as UnPrimary</description>
@@ -1276,7 +1339,7 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>1121</locationX>
+        <locationX>1137</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Get_Bypass_Record</targetReference>
@@ -1296,7 +1359,7 @@
         </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <name>StandardPriceBook</name>
         <dataType>String</dataType>
