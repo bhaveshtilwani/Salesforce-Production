@@ -7,6 +7,9 @@
         <label>Not allowed to edit the product</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_8</targetReference>
+        </connector>
         <customErrorMessages>
             <errorMessage>You are only allowed to edit below fields.
 1. CST Rev
@@ -23,6 +26,9 @@
         <label>Check the Product Record type</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_6</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>If_Standard_Record_Type_and_allowed_to_edit</name>
@@ -146,6 +152,9 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>END_ELEMENT_5</targetReference>
+            </connector>
             <label>If Standard Record Type and allowed to edit</label>
         </rules>
         <rules>
@@ -197,10 +206,40 @@
                     <stringValue>Operations Admin</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$User.Email</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>nate.kemp@excelitas.com</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>END_ELEMENT_7</targetReference>
+            </connector>
             <label>Bypass for profiles</label>
         </rules>
     </decisions>
-    <description>To restrict the editing of standard record type fields and give editing access to few fields</description>
+    <description>To restrict the editing of standard record type fields and give editing access to few fields. Bypassing API/ADMIN/NON MFA, System Admin, Operations Admin and Nate Kemp [Billerica BU] DO NOT PUSH</description>
+    <ends>
+        <name>END_ELEMENT_5</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_6</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_7</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_8</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
     <interviewLabel>Restrict Editing Standard Product Fields {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Restrict Editing Standard Product Fields</label>
