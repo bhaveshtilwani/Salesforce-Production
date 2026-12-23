@@ -225,6 +225,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>true</editable>
+        <field>Approval_Custom__c.Eligible_for_resync__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>false</editable>
         <field>Excelitas_Site__c.Credit_Details__c</field>
         <readable>true</readable>
