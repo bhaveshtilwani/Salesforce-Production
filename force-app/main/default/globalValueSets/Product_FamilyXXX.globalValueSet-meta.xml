@@ -331,10 +331,9 @@
         <label>UV and Microscopy</label>
     </customValue>
     <customValue>
-        <fullName>Metrology</fullName>
+        <fullName>Semiconductor Singapore</fullName>
         <default>false</default>
-        <isActive>false</isActive>
-        <label>Metrology</label>
+        <label>Semiconductor Singapore</label>
     </customValue>
     <customValue>
         <fullName>Analytical - Noblelight</fullName>
@@ -391,16 +390,16 @@
         <label>PFL - MPC</label>
     </customValue>
     <customValue>
-        <fullName>Medical Cermax</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Medical Cermax</label>
-    </customValue>
-    <customValue>
         <fullName>Biomedical Systems</fullName>
         <default>false</default>
         <isActive>false</isActive>
         <label>Biomedical Systems</label>
+    </customValue>
+    <customValue>
+        <fullName>Medical Cermax</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Medical Cermax</label>
     </customValue>
     <customValue>
         <fullName>MPC Modules</fullName>
@@ -577,12 +576,6 @@
         <label>Analytical Subsystems</label>
     </customValue>
     <customValue>
-        <fullName>Semiconductor Singapore</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Semiconductor Singapore</label>
-    </customValue>
-    <customValue>
         <fullName>Advanced Imaging Systems</fullName>
         <default>false</default>
         <isActive>false</isActive>
@@ -677,6 +670,12 @@
         <default>false</default>
         <isActive>false</isActive>
         <label>Metrology and inspection Boulder</label>
+    </customValue>
+    <customValue>
+        <fullName>Metrology</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Metrology</label>
     </customValue>
     <masterLabel>Product FamilyXXX</masterLabel>
     <sorted>true</sorted>

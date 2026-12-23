@@ -11,7 +11,7 @@
             <targetReference>END_ELEMENT_2</targetReference>
         </connector>
         <customErrorMessages>
-            <errorMessage>Please provide the Gross Margin for the main line and each populated quantity tier of the {!Get_non_GM_Lines.PKI_Product_Family__c} product family.</errorMessage>
+            <errorMessage>Please provide the Gross Margin for the main line and each populated quantity tier of the {!$Record.sbaa__ApprovalChain__r.Name} product family.</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
