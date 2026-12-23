@@ -225,15 +225,32 @@ if (!matcher.matches()) {
             throw new AuraHandledException('BP already exists for this site');
         }
         // ---------------- EXISTING CHILD ACCOUNT CHECK ----------------
-        List<Account> existingChildAccounts = [
-        SELECT Id, Target_BP_Number__c, ERP_Site__c, DW_Account_Type__c
-        FROM Account
-        WHERE ParentId = :accountId 
-        AND ERP_Site__c = :selectedErpSite.trim()
-        AND Target_BP_Number__c != NULL
-        AND DW_Account_Type__c != 'Inactive'
-        LIMIT 1
-        ];
+        Set<String> excludedAccountGroups = new Set<String>{
+    'Customer int number assgnmnt - DEBI',
+    'QioDebitoren Europäische Union - DEEU',
+    'Sold to - W001',
+    'Sold to - H001',
+    'Sold To/Ship To - 0001',
+    'End Customers - ZEND',
+    'Sold-to party (OPSL) - 0001',
+    'Sold-to party - ZCUS',
+    'Sold To - P001',
+    'Customer-Sold To Role',
+    'Bill To - 0001',
+    'Prospect Customer'
+};
+
+List<Account> existingChildAccounts = [
+    SELECT Id, Target_BP_Number__c, ERP_Site__c,Account_Group__c, DW_Account_Type__c
+    FROM Account
+    WHERE ParentId = :accountId
+    AND ERP_Site__c = :selectedErpSite.trim()
+    AND Target_BP_Number__c != NULL
+    AND DW_Account_Type__c != 'Inactive'
+    AND Account_Group__c NOT IN :excludedAccountGroups
+    AND Account_Group__c != NULL
+    LIMIT 1
+];
 
         if (!existingChildAccounts.isEmpty()) {
         throw new AuraHandledException('BP already exists for this site');
