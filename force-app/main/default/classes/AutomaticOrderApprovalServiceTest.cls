@@ -1,6 +1,9 @@
 @IsTest
 private class AutomaticOrderApprovalServiceTest {
 
+    // =========================================================
+    // TEST DATA SETUP
+    // =========================================================
     @TestSetup
     static void setupTestData() {
 
@@ -77,7 +80,7 @@ private class AutomaticOrderApprovalServiceTest {
             Status = 'Draft',
             Pricebook2Id = standardPricebookId,
             PoDate = Date.today(),
-            PoNumber = 'edfdfgd5454545',
+            PoNumber = 'TEST-PO-001',
             Excelitas_Site__c = site.Id
         );
         insert testOrder;
@@ -96,7 +99,10 @@ private class AutomaticOrderApprovalServiceTest {
         insert orderItem;
     }
 
-    // Get test Order Item
+    // =========================================================
+    // HELPER METHODS
+    // =========================================================
+
     private static OrderItem getTestOrderItem() {
         return [
             SELECT Id, OrderId, Requested_Field_Change__c
@@ -105,12 +111,22 @@ private class AutomaticOrderApprovalServiceTest {
         ];
     }
 
-    // Update Order Item and expose detailed DML errors
+    // Update only the required field.
     private static void updateOrderItem(OrderItem item) {
 
-        Database.SaveResult result = Database.update(item, false);
+        OrderItem updateRecord = new OrderItem(
+            Id = item.Id,
+            Requested_Field_Change__c =
+                item.Requested_Field_Change__c
+        );
+
+        Database.SaveResult result = Database.update(
+            updateRecord,
+            false
+        );
 
         if (!result.isSuccess()) {
+
             String errorMessage = '';
 
             for (Database.Error err : result.getErrors()) {
@@ -143,14 +159,15 @@ private class AutomaticOrderApprovalServiceTest {
             Approver__c = approver.Id,
             Status__c = status
         );
+
         insert approval;
 
         return approval;
     }
 
-    // ---------------------------------------------------------
-    // Test 1: Null request list
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 1: NULL REQUEST LIST
+    // =========================================================
     @IsTest
     static void testNullRequests() {
 
@@ -161,24 +178,26 @@ private class AutomaticOrderApprovalServiceTest {
         System.assert(true);
     }
 
-    // ---------------------------------------------------------
-    // Test 2: Empty request list
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 2: EMPTY REQUEST LIST
+    // =========================================================
     @IsTest
     static void testEmptyRequests() {
 
         Test.startTest();
+
         AutomaticOrderApprovalService.submitForApproval(
             new List<AutomaticOrderApprovalService.Request>()
         );
+
         Test.stopTest();
 
         System.assert(true);
     }
 
-    // ---------------------------------------------------------
-    // Test 3: Null request record
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 3: NULL REQUEST RECORD
+    // =========================================================
     @IsTest
     static void testNullRequestRecord() {
 
@@ -188,22 +207,22 @@ private class AutomaticOrderApprovalServiceTest {
         requests.add(null);
 
         Test.startTest();
+
         AutomaticOrderApprovalService.submitForApproval(requests);
+
         Test.stopTest();
 
         System.assert(true);
     }
 
-    
-    // ---------------------------------------------------------
-    // Test 4: Approved approval resets the flag
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 4: APPROVED APPROVAL RESETS FLAG
+    // =========================================================
     @IsTest
     static void testApprovedApprovalResetsFlag() {
 
         OrderItem item = getTestOrderItem();
 
-        // Flag is already true from TestSetup.
         Approval_Custom__c approval = createApproval(
             item.Id,
             'Approved'
@@ -215,9 +234,11 @@ private class AutomaticOrderApprovalServiceTest {
         request.approvalCustomId = approval.Id;
 
         Test.startTest();
+
         AutomaticOrderApprovalService.submitForApproval(
             new List<AutomaticOrderApprovalService.Request>{ request }
         );
+
         Test.stopTest();
 
         item = [
@@ -226,16 +247,12 @@ private class AutomaticOrderApprovalServiceTest {
             WHERE Id = :item.Id
         ];
 
-        System.assertEquals(
-            false,
-            item.Requested_Field_Change__c,
-            'Flag should reset after final approval.'
-        );
+        System.assertEquals(false, item.Requested_Field_Change__c);
     }
 
-    // ---------------------------------------------------------
-    // Test 5: Rejected approval resets the flag
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 5: REJECTED APPROVAL RESETS FLAG
+    // =========================================================
     @IsTest
     static void testRejectedApprovalResetsFlag() {
 
@@ -252,9 +269,11 @@ private class AutomaticOrderApprovalServiceTest {
         request.approvalCustomId = approval.Id;
 
         Test.startTest();
+
         AutomaticOrderApprovalService.submitForApproval(
             new List<AutomaticOrderApprovalService.Request>{ request }
         );
+
         Test.stopTest();
 
         item = [
@@ -263,16 +282,12 @@ private class AutomaticOrderApprovalServiceTest {
             WHERE Id = :item.Id
         ];
 
-        System.assertEquals(
-            false,
-            item.Requested_Field_Change__c,
-            'Flag should reset after final rejection.'
-        );
+        System.assertEquals(false, item.Requested_Field_Change__c);
     }
 
-    // ---------------------------------------------------------
-    // Test 6: Pending approval prevents flag reset
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 6: PENDING APPROVAL PREVENTS FLAG RESET
+    // =========================================================
     @IsTest
     static void testPendingApprovalPreventsFlagReset() {
 
@@ -291,9 +306,11 @@ private class AutomaticOrderApprovalServiceTest {
         request.approvalCustomId = completedApproval.Id;
 
         Test.startTest();
+
         AutomaticOrderApprovalService.submitForApproval(
             new List<AutomaticOrderApprovalService.Request>{ request }
         );
+
         Test.stopTest();
 
         item = [
@@ -302,16 +319,12 @@ private class AutomaticOrderApprovalServiceTest {
             WHERE Id = :item.Id
         ];
 
-        System.assertEquals(
-            true,
-            item.Requested_Field_Change__c,
-            'Flag must remain true while another approval is pending.'
-        );
+        System.assertEquals(true, item.Requested_Field_Change__c);
     }
 
-    // ---------------------------------------------------------
-    // Test 7: Requested approval does not reset the flag
-    // ---------------------------------------------------------
+    // =========================================================
+    // TEST 7: REQUESTED APPROVAL DOES NOT RESET FLAG
+    // =========================================================
     @IsTest
     static void testRequestedApprovalDoesNotResetFlag() {
 
@@ -328,9 +341,11 @@ private class AutomaticOrderApprovalServiceTest {
         request.approvalCustomId = approval.Id;
 
         Test.startTest();
+
         AutomaticOrderApprovalService.submitForApproval(
             new List<AutomaticOrderApprovalService.Request>{ request }
         );
+
         Test.stopTest();
 
         item = [
@@ -339,10 +354,211 @@ private class AutomaticOrderApprovalServiceTest {
             WHERE Id = :item.Id
         ];
 
-        System.assertEquals(
-            true,
-            item.Requested_Field_Change__c,
-            'Requested approval must not reset the flag.'
+        System.assertEquals(true, item.Requested_Field_Change__c);
+    }
+
+    // =========================================================
+    // TEST 8: ORDER UPDATE WITH REQUESTED APPROVAL
+    // =========================================================
+    @IsTest
+    static void testOrderUpdateWithRequestedApproval() {
+
+        OrderItem item = getTestOrderItem();
+
+        createApproval(item.Id, 'Requested');
+
+        AutomaticOrderApprovalService.Request request =
+            new AutomaticOrderApprovalService.Request();
+
+        request.orderId = item.OrderId;
+
+        Test.startTest();
+
+        AutomaticOrderApprovalService.submitForApproval(
+            new List<AutomaticOrderApprovalService.Request>{ request }
         );
+
+        Test.stopTest();
+
+        System.assertEquals(
+            1,
+            [
+                SELECT COUNT()
+                FROM Approval_Custom__c
+                WHERE Order_Product__c = :item.Id
+                AND Status__c = 'Requested'
+            ]
+        );
+    }
+
+    // =========================================================
+    // TEST 9: ORDER UPDATE WITH ASSIGNED APPROVAL
+    // =========================================================
+    @IsTest
+    static void testOrderUpdateWithAssignedApproval() {
+
+        OrderItem item = getTestOrderItem();
+
+        createApproval(item.Id, 'Assigned');
+
+        AutomaticOrderApprovalService.Request request =
+            new AutomaticOrderApprovalService.Request();
+
+        request.orderId = item.OrderId;
+
+        Test.startTest();
+
+        AutomaticOrderApprovalService.submitForApproval(
+            new List<AutomaticOrderApprovalService.Request>{ request }
+        );
+
+        Test.stopTest();
+
+        System.assertEquals(
+            1,
+            [
+                SELECT COUNT()
+                FROM Approval_Custom__c
+                WHERE Order_Product__c = :item.Id
+                AND Status__c = 'Assigned'
+            ]
+        );
+    }
+
+    // =========================================================
+    // TEST 10: NO CHANGED ORDER ITEMS
+    // =========================================================
+    @IsTest
+    static void testOrderUpdateWithoutChangedItems() {
+
+        OrderItem item = getTestOrderItem();
+
+        item.Requested_Field_Change__c = false;
+        updateOrderItem(item);
+
+        AutomaticOrderApprovalService.Request request =
+            new AutomaticOrderApprovalService.Request();
+
+        request.orderId = item.OrderId;
+
+        Test.startTest();
+
+        AutomaticOrderApprovalService.submitForApproval(
+            new List<AutomaticOrderApprovalService.Request>{ request }
+        );
+
+        Test.stopTest();
+
+        item = [
+            SELECT Requested_Field_Change__c
+            FROM OrderItem
+            WHERE Id = :item.Id
+        ];
+
+        System.assertEquals(false, item.Requested_Field_Change__c);
+    }
+
+    // =========================================================
+    // TEST 11: REQUESTED PRICE CHANGE RESUBMISSION
+    // =========================================================
+    @IsTest
+    static void testRequestedPriceChangedResubmission() {
+
+        OrderItem item = getTestOrderItem();
+
+        AutomaticOrderApprovalService.Request request =
+            new AutomaticOrderApprovalService.Request();
+
+        request.orderItemId = item.Id;
+        request.requestedPriceChanged = true;
+
+        Test.startTest();
+
+        AutomaticOrderApprovalService.submitForApproval(
+            new List<AutomaticOrderApprovalService.Request>{ request }
+        );
+
+        Test.stopTest();
+
+        item = [
+            SELECT Requested_Field_Change__c
+            FROM OrderItem
+            WHERE Id = :item.Id
+        ];
+
+        System.assertEquals(true, item.Requested_Field_Change__c);
+    }
+
+    // =========================================================
+    // TEST 12: INITIAL ORDER SUBMISSION
+    // =========================================================
+    @IsTest
+    static void testInitialOrderSubmission() {
+
+        OrderItem item = getTestOrderItem();
+
+        AutomaticOrderApprovalService.Request request =
+            new AutomaticOrderApprovalService.Request();
+
+        request.orderId = item.OrderId;
+
+        Test.startTest();
+
+        AutomaticOrderApprovalService.submitForApproval(
+            new List<AutomaticOrderApprovalService.Request>{ request }
+        );
+
+        Test.stopTest();
+
+        item = [
+            SELECT Requested_Field_Change__c
+            FROM OrderItem
+            WHERE Id = :item.Id
+        ];
+
+        System.assertEquals(true, item.Requested_Field_Change__c);
+    }
+
+    // =========================================================
+    // TEST 13: MULTIPLE REQUEST TYPES
+    // =========================================================
+    @IsTest
+    static void testMultipleRequestTypes() {
+
+        OrderItem item = getTestOrderItem();
+
+        Approval_Custom__c approval = createApproval(
+            item.Id,
+            'Approved'
+        );
+
+        AutomaticOrderApprovalService.Request approvalRequest =
+            new AutomaticOrderApprovalService.Request();
+
+        approvalRequest.approvalCustomId = approval.Id;
+
+        AutomaticOrderApprovalService.Request orderRequest =
+            new AutomaticOrderApprovalService.Request();
+
+        orderRequest.orderId = item.OrderId;
+
+        Test.startTest();
+
+        AutomaticOrderApprovalService.submitForApproval(
+            new List<AutomaticOrderApprovalService.Request>{
+                approvalRequest,
+                orderRequest
+            }
+        );
+
+        Test.stopTest();
+
+        item = [
+            SELECT Requested_Field_Change__c
+            FROM OrderItem
+            WHERE Id = :item.Id
+        ];
+
+        System.assertEquals(false, item.Requested_Field_Change__c);
     }
 }
