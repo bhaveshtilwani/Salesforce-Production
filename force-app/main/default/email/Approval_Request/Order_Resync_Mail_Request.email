@@ -1,0 +1,55 @@
+<messaging:emailTemplate subject="ACTION REQUIRED: Order Item Resync Failed"
+    recipientType="User"
+    relatedToType="Approval_Custom__c">
+
+    <messaging:htmlEmailBody >
+        <body style="font-family: 'Trebuchet MS'">
+
+            Hi {!relatedTo.Assigned_To__r.Name},
+            <br/><br/>
+
+            The Order Item resynchronization has failed for the following Order Product.
+            Please review the failure reason and take the necessary action to resolve the issue.
+            <br/><br/>
+
+            <b>Order Product Details:</b>
+            <br/><br/>
+
+            <b>Approval Reference: </b>
+            {!relatedTo.Name}
+            <br/>
+
+            <b>Order Product: </b>
+            {!relatedTo.Order_Product__r.OrderItemNumber}
+            <br/>
+
+            <b>Order Number: </b>
+            {!relatedTo.Order_Number__c}
+            <br/>
+
+            <b>Product: </b>
+            {!relatedTo.Product_Name__c}
+            <br/>
+
+            <b>Resync Failure Reason:</b>
+            <br/>
+            <apex:outputText value="{!relatedTo.Order_Product__r.Integration_Error_Description__c}"
+                escape="true"/>
+            <br/><br/>
+
+            <b>Action Required:</b>
+            <br/>
+            Please review the failure reason, resolve the issue, and initiate the Order Item resynchronization.
+            <br/><br/>
+
+            If you need any assistance, please reach out to the CSR or Nirvana Support Team.
+            <br/><br/>
+
+            Regards,
+            <br/>
+            Excelitas Technologies Corp.
+
+        </body>
+    </messaging:htmlEmailBody>
+
+</messaging:emailTemplate>
