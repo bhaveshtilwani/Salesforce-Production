@@ -4,15 +4,11 @@
         <description>Send mail alert : Alert_to_Paul_B_on_SSL_VPPL_Approvals</description>
         <name>sbaa_Approval_c_Alert_to_Paul_B_on_SSL_VPPL_Approvals</name>
         <label>sbaa__Approval__c.Alert_to_Paul_B_on_SSL_VPPL_Approvals</label>
-        <locationX>314</locationX>
-        <locationY>708</locationY>
+        <locationX>53</locationX>
+        <locationY>1053</locationY>
         <actionName>sbaa__Approval__c.Alert_to_Paul_B_on_SSL_VPPL_Approvals</actionName>
         <actionType>emailAlert</actionType>
-        <connector>
-            <targetReference>END_ELEMENT_67</targetReference>
-        </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Create_Flow_Error_Logs_Records</targetReference>
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -29,13 +25,10 @@
         <description>sbaa__Approval__c.X24_Approval_Quote_Reminder mail notification after 1 day on Status is marked as requested</description>
         <name>sp1X24_Approval_Quote_Reminder</name>
         <label>sbaa__Approval__c.X24_Approval_Quote_Reminder</label>
-        <locationX>1898</locationX>
-        <locationY>600</locationY>
+        <locationX>1637</locationX>
+        <locationY>945</locationY>
         <actionName>sbaa__Approval__c.X24_Approval_Quote_Reminder</actionName>
         <actionType>emailAlert</actionType>
-        <connector>
-            <targetReference>END_ELEMENT_71</targetReference>
-        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>SObjectRowId</name>
@@ -49,13 +42,10 @@
     <actionCalls>
         <name>X3Days_sbaa_Approval_c_X3Days_Approval_Quote_Reminder</name>
         <label>3Days_sbaa__Approval__c.X3Days_Approval_Quote_Reminder</label>
-        <locationX>2954</locationX>
-        <locationY>600</locationY>
+        <locationX>2693</locationX>
+        <locationY>945</locationY>
         <actionName>sbaa__Approval__c.X3Days_Approval_Quote_Reminder</actionName>
         <actionType>emailAlert</actionType>
-        <connector>
-            <targetReference>END_ELEMENT_74</targetReference>
-        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>SObjectRowId</name>
@@ -70,13 +60,10 @@
     <actionCalls>
         <name>X7Days_sbaa_Approval_c_X7Days_Approval_Quote_Reminder</name>
         <label>7Days_sbaa__Approval__c.X7Days_Approval_Quote_Reminder</label>
-        <locationX>4010</locationX>
-        <locationY>600</locationY>
+        <locationX>3749</locationX>
+        <locationY>945</locationY>
         <actionName>sbaa__Approval__c.X7Days_Approval_Quote_Reminder</actionName>
         <actionType>emailAlert</actionType>
-        <connector>
-            <targetReference>END_ELEMENT_77</targetReference>
-        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>SObjectRowId</name>
@@ -90,15 +77,22 @@
     </actionCalls>
     <apiVersion>63.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Deactivated</name>
+        <label>Deactivated</label>
+        <locationX>1836</locationX>
+        <locationY>412</locationY>
+        <customErrorMessages>
+            <errorMessage>Action cannot be completed because this quote is deactivated.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
     <decisions>
         <description>check assigned to user is Oliver Scheuss</description>
         <name>Check_Assigned_To_user_is_Oliver_Scheuss</name>
         <label>Check Assigned To user is Oliver Scheuss</label>
-        <locationX>578</locationX>
-        <locationY>600</locationY>
-        <defaultConnector>
-            <targetReference>END_ELEMENT_66</targetReference>
-        </defaultConnector>
+        <locationX>317</locationX>
+        <locationY>945</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Check_user_is_Oliver_Scheuss</name>
@@ -120,11 +114,8 @@
         <description>Approval: Status equals Requested</description>
         <name>Is_Approval_Requested</name>
         <label>Is Approval Requested?</label>
-        <locationX>2030</locationX>
-        <locationY>492</locationY>
-        <defaultConnector>
-            <targetReference>END_ELEMENT_70</targetReference>
-        </defaultConnector>
+        <locationX>1769</locationX>
+        <locationY>837</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Requested</name>
@@ -146,11 +137,8 @@
         <description>Approval: Status equals Requested</description>
         <name>Is_Approval_Requested3</name>
         <label>Is Approval Requested?</label>
-        <locationX>3086</locationX>
-        <locationY>492</locationY>
-        <defaultConnector>
-            <targetReference>END_ELEMENT_73</targetReference>
-        </defaultConnector>
+        <locationX>2825</locationX>
+        <locationY>837</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Requested3</name>
@@ -172,11 +160,8 @@
         <description>Approval: Status equals Requested</description>
         <name>Is_Approval_Requested7</name>
         <label>Is Approval Requested?</label>
-        <locationX>4142</locationX>
-        <locationY>492</locationY>
-        <defaultConnector>
-            <targetReference>END_ELEMENT_76</targetReference>
-        </defaultConnector>
+        <locationX>3881</locationX>
+        <locationY>837</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Requested7</name>
@@ -198,8 +183,8 @@
         <description>Check bypass flag is enabled to prevent flow processing.</description>
         <name>Is_Bypass_Enabled</name>
         <label>Is Bypass Enabled?</label>
-        <locationX>1832</locationX>
-        <locationY>384</locationY>
+        <locationX>1571</locationX>
+        <locationY>729</locationY>
         <defaultConnector>
             <targetReference>Is_Approval_Requested</targetReference>
         </defaultConnector>
@@ -214,9 +199,6 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>END_ELEMENT_69</targetReference>
-            </connector>
             <label>Bypass Is True</label>
         </rules>
     </decisions>
@@ -224,8 +206,8 @@
         <description>Check bypass flag is enabled to prevent flow processing.</description>
         <name>Is_Bypass_Enabled3</name>
         <label>Is Bypass Enabled?</label>
-        <locationX>2888</locationX>
-        <locationY>384</locationY>
+        <locationX>2627</locationX>
+        <locationY>729</locationY>
         <defaultConnector>
             <targetReference>Is_Approval_Requested3</targetReference>
         </defaultConnector>
@@ -240,9 +222,6 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>END_ELEMENT_72</targetReference>
-            </connector>
             <label>Bypass Is True</label>
         </rules>
     </decisions>
@@ -250,8 +229,8 @@
         <description>Check bypass flag is enabled to prevent flow processing.</description>
         <name>Is_Bypass_Enabled7</name>
         <label>Is Bypass Enabled?</label>
-        <locationX>3944</locationX>
-        <locationY>384</locationY>
+        <locationX>3683</locationX>
+        <locationY>729</locationY>
         <defaultConnector>
             <targetReference>Is_Approval_Requested7</targetReference>
         </defaultConnector>
@@ -266,9 +245,6 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>END_ELEMENT_75</targetReference>
-            </connector>
             <label>Bypass Is True</label>
         </rules>
     </decisions>
@@ -276,8 +252,8 @@
         <description>Check bypass flag is enabled to prevent flow processing.</description>
         <name>is_Bypass_flag_enabled</name>
         <label>is Bypass flag enabled?</label>
-        <locationX>314</locationX>
-        <locationY>384</locationY>
+        <locationX>53</locationX>
+        <locationY>729</locationY>
         <defaultConnector>
             <targetReference>Get_Oliver_Scheuss_User_record</targetReference>
         </defaultConnector>
@@ -292,78 +268,158 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>END_ELEMENT_65</targetReference>
-            </connector>
             <label>IS TRUE</label>
         </rules>
     </decisions>
-    <description>When the Approval &apos;Status&apos; field equals ‘Requested’, send an email alert to &apos;Oliver Scheuss&apos; immediately, and schedule the ‘Approval_Quote_Reminder’ email alert to be sent after 1 day.</description>
-    <ends>
-        <name>END_ELEMENT_65</name>
+    <decisions>
+        <name>Is_Quote_Active</name>
+        <label>Is Quote Active?</label>
         <locationX>50</locationX>
-        <locationY>492</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_66</name>
-        <locationX>842</locationX>
-        <locationY>708</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_67</name>
-        <locationX>314</locationX>
-        <locationY>816</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_68</name>
-        <locationX>2426</locationX>
-        <locationY>492</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_69</name>
-        <locationX>1634</locationX>
-        <locationY>492</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_70</name>
-        <locationX>2162</locationX>
-        <locationY>600</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_71</name>
-        <locationX>1898</locationX>
-        <locationY>708</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_72</name>
-        <locationX>2690</locationX>
-        <locationY>492</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_73</name>
-        <locationX>3218</locationX>
-        <locationY>600</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_74</name>
-        <locationX>2954</locationX>
-        <locationY>708</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_75</name>
-        <locationX>3746</locationX>
-        <locationY>492</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_76</name>
-        <locationX>4274</locationX>
-        <locationY>600</locationY>
-    </ends>
-    <ends>
-        <name>END_ELEMENT_77</name>
-        <locationX>4010</locationX>
-        <locationY>708</locationY>
-    </ends>
+        <locationY>406</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GET_BYPASS_RECORD_for_Paul_B_Quote_Approval</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+        <rules>
+            <name>False</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Deactivated</targetReference>
+            </connector>
+            <label>False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Quote_Active_0</name>
+        <label>Is Quote Active?</label>
+        <locationX>1245</locationX>
+        <locationY>526</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Bypass_Record</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+        <rules>
+            <name>False_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Deactivated</targetReference>
+            </connector>
+            <label>False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Quote_Active_0_0</name>
+        <label>Is Quote Active?</label>
+        <locationX>2461</locationX>
+        <locationY>514</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Bypass_Record3</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+        <rules>
+            <name>False_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Deactivated</targetReference>
+            </connector>
+            <label>False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Quote_Active_0_0_0</name>
+        <label>Is Quote Active?</label>
+        <locationX>3471</locationX>
+        <locationY>452</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_0_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Bypass_Record7</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+        <rules>
+            <name>False_0_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Quote.Deactivate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Deactivated</targetReference>
+            </connector>
+            <label>False</label>
+        </rules>
+    </decisions>
+    <description>When the Approval &apos;Status&apos; field equals ‘Requested’, send an email alert to &apos;Oliver Scheuss&apos; immediately, and schedule the ‘Approval_Quote_Reminder’ email alert to be sent after 1 day.</description>
     <environments>Default</environments>
     <interviewLabel>24hr Approval Reminder And Paul B Quote Approval Review {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Approval Reminder And Paul B Quote Approval Review</label>
@@ -376,7 +432,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
@@ -384,11 +440,8 @@
         <description>It Creates Flow Error Logs Records</description>
         <name>Create_Flow_Error_Logs_Records</name>
         <label>Create Flow Error Logs Records</label>
-        <locationX>2426</locationX>
-        <locationY>384</locationY>
-        <connector>
-            <targetReference>END_ELEMENT_68</targetReference>
-        </connector>
+        <locationX>2165</locationX>
+        <locationY>729</locationY>
         <inputAssignments>
             <field>Error_Message__c</field>
             <value>
@@ -426,8 +479,8 @@
         <description>Retrieve the bypass record from custom metadata to determine if the bypass is enabled.</description>
         <name>Get_Bypass_Record</name>
         <label>Get Bypass Record</label>
-        <locationX>1832</locationX>
-        <locationY>276</locationY>
+        <locationX>1373</locationX>
+        <locationY>681</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Is_Bypass_Enabled</targetReference>
@@ -451,14 +504,13 @@
         <description>Retrieve the bypass record from custom metadata to determine if the bypass is enabled.</description>
         <name>Get_Bypass_Record3</name>
         <label>Get Bypass Record</label>
-        <locationX>2888</locationX>
-        <locationY>276</locationY>
+        <locationX>2627</locationX>
+        <locationY>621</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Is_Bypass_Enabled3</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Create_Flow_Error_Logs_Records</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -477,14 +529,13 @@
         <description>Retrieve the bypass record from custom metadata to determine if the bypass is enabled.</description>
         <name>Get_Bypass_Record7</name>
         <label>Get Bypass Record</label>
-        <locationX>3944</locationX>
-        <locationY>276</locationY>
+        <locationX>3683</locationX>
+        <locationY>621</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Is_Bypass_Enabled7</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Create_Flow_Error_Logs_Records</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -503,14 +554,13 @@
         <description>Retrieves bypass setting from custom metadata to determine if flow should run for this object.</description>
         <name>GET_BYPASS_RECORD_for_Paul_B_Quote_Approval</name>
         <label>GET BYPASS RECORD for Paul B Quote Approval</label>
-        <locationX>314</locationX>
-        <locationY>276</locationY>
+        <locationX>53</locationX>
+        <locationY>621</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>is_Bypass_flag_enabled</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Create_Flow_Error_Logs_Records</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -529,14 +579,13 @@
         <description>Get Oliver Scheuss User record</description>
         <name>Get_Oliver_Scheuss_User_record</name>
         <label>Get Oliver Scheuss User record</label>
-        <locationX>578</locationX>
-        <locationY>492</locationY>
+        <locationX>317</locationX>
+        <locationY>837</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_Assigned_To_user_is_Oliver_Scheuss</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>Create_Flow_Error_Logs_Records</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -558,11 +607,95 @@
         <object>User</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <start>
-        <locationX>2003</locationX>
-        <locationY>0</locationY>
+    <recordLookups>
+        <name>Get_Related_Quote</name>
+        <label>Get Related Quote</label>
+        <locationX>60</locationX>
+        <locationY>155</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>GET_BYPASS_RECORD_for_Paul_B_Quote_Approval</targetReference>
+            <targetReference>Is_Quote_Active</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Quote__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SBQQ__Quote__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Related_Quote_0</name>
+        <label>Get Related Quote</label>
+        <locationX>1245</locationX>
+        <locationY>366</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Quote_Active_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Quote__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SBQQ__Quote__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Related_Quote_0_0</name>
+        <label>Get Related Quote</label>
+        <locationX>2299</locationX>
+        <locationY>505</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Quote_Active_0_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Quote__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SBQQ__Quote__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Related_Quote_0_0_0</name>
+        <label>Get Related Quote</label>
+        <locationX>3478</locationX>
+        <locationY>259</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Quote_Active_0_0_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Quote__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SBQQ__Quote__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>1726</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Get_Related_Quote</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
@@ -578,7 +711,7 @@
         <scheduledPaths>
             <name>Send_approval_quote_reminder_Mail_after_1_day</name>
             <connector>
-                <targetReference>Get_Bypass_Record</targetReference>
+                <targetReference>Get_Related_Quote_0</targetReference>
             </connector>
             <label>Send approval quote reminder Mail after 1 day</label>
             <offsetNumber>1</offsetNumber>
@@ -588,7 +721,7 @@
         <scheduledPaths>
             <name>X3_Days_Send_approval_quote_reminder_Mail_after</name>
             <connector>
-                <targetReference>Get_Bypass_Record3</targetReference>
+                <targetReference>Get_Related_Quote_0_0</targetReference>
             </connector>
             <label>3 Days Send approval quote reminder Mail after</label>
             <offsetNumber>3</offsetNumber>
@@ -598,7 +731,7 @@
         <scheduledPaths>
             <name>X7Days_Send_approval_quote_reminder_Mail_after</name>
             <connector>
-                <targetReference>Get_Bypass_Record7</targetReference>
+                <targetReference>Get_Related_Quote_0_0_0</targetReference>
             </connector>
             <label>7Days Send approval quote reminder Mail after</label>
             <offsetNumber>7</offsetNumber>
