@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Profile xmlns="http://soap.sforce.com/2006/04/metadata"
       xmlns:n1="http://www.w3.org/2001/XMLSchema-instance">
+    <fullName>API%2FADMIN%2FNON MFA</fullName>
     <applicationVisibilities>
         <application>ADMIN</application>
         <default>false</default>
@@ -74590,9 +74591,6 @@
     </layoutAssignments>
     <layoutAssignments>
         <layout>ProcessException-Process Exception Layout</layout>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Product2-SBQQ__CPQ Product Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
         <layout>Product2-SR Layout</layout>
