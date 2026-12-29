@@ -67,11 +67,6 @@
                 <label>Internal_Change_Req__c</label>
             </value>
             <value>
-                <fullName>Manager_Equals_TeamVP__c</fullName>
-                <default>false</default>
-                <label>Manager_Equals_TeamVP__c</label>
-            </value>
-            <value>
                 <fullName>Name</fullName>
                 <default>false</default>
                 <label>Name</label>
@@ -95,6 +90,11 @@
                 <fullName>Primary_Product_Division__c</fullName>
                 <default>false</default>
                 <label>Primary_Product_Division__c</label>
+            </value>
+            <value>
+                <fullName>Primary_Product_Line__c</fullName>
+                <default>false</default>
+                <label>Primary_Product_Line__c</label>
             </value>
             <value>
                 <fullName>Primary_Product_Segment__c</fullName>
@@ -130,11 +130,6 @@
                 <fullName>Product_sub_Family_Text__c</fullName>
                 <default>false</default>
                 <label>Product_sub_Family_Text__c</label>
-            </value>
-            <value>
-                <fullName>ProductFamily_Site__c</fullName>
-                <default>false</default>
-                <label>ProductFamily_Site__c</label>
             </value>
             <value>
                 <fullName>RecordTypeName__c</fullName>
