@@ -22,12 +22,13 @@ public with sharing class CustomAdvancedApprovalsHelper {
                 approvalFieldMappings = new List<Custom_Advanced_Approval_Field_Mapping__mdt>(
                     [
                         SELECT
-                            Approval_Type__c,
-                            Object_API_Name__c,
-                            Requested_Field_API_Name__c,
-                            Target_Field_API_Name__c,
-                            Is_Original_Value__c
-                        FROM Custom_Advanced_Approval_Field_Mapping__mdt
+                        MasterLabel,
+                        Approval_Type__c,
+                        Object_API_Name__c,
+                        Requested_Field_API_Name__c,
+                        Target_Field_API_Name__c,
+                        Is_Original_Value__c
+                    FROM Custom_Advanced_Approval_Field_Mapping__mdt
                     ]
                 );
             }
@@ -139,7 +140,64 @@ public with sharing class CustomAdvancedApprovalsHelper {
 
         return new PageReference('/' + orderId);
     }
+public static List<Custom_Advanced_Approval_Field_Mapping__mdt>
+    filterApprovalMappingsByOrderRecordType(
+        List<Custom_Advanced_Approval_Field_Mapping__mdt> mappings,
+        List<SObject> orderItems
+    ) {
 
+    if (mappings == null || mappings.isEmpty() ||
+        orderItems == null || orderItems.isEmpty()) {
+        return mappings;
+    }
+
+    SObject orderItem = orderItems[0];
+    SObject parentOrder = orderItem.getSObject('Order');
+
+    if (parentOrder == null) {
+        return mappings;
+    }
+
+    SObject recordType = parentOrder.getSObject('RecordType');
+
+    if (recordType == null) {
+        return mappings;
+    }
+
+    String recordTypeName = (String) recordType.get('Name');
+
+    List<Custom_Advanced_Approval_Field_Mapping__mdt> filteredMappings =
+        new List<Custom_Advanced_Approval_Field_Mapping__mdt>();
+
+    for (Custom_Advanced_Approval_Field_Mapping__mdt mapping : mappings) {
+
+        // Toronto: QAD - LDGI
+        if (recordTypeName == 'QAD - LDGI') {
+
+            if (
+                mapping.MasterLabel == 'Order Item - Unit Price WF' ||
+                mapping.MasterLabel == 'Order Item - Quantity WF'
+            ) {
+                continue;
+            }
+        }
+
+        // SAP Order Confirmation
+        else if (recordTypeName == 'SAP Order Confirmation') {
+
+            if (
+                mapping.MasterLabel == 'Order Item - Unit Price' ||
+                mapping.MasterLabel == 'Order Item - Quantity'
+            ) {
+                continue;
+            }
+        }
+
+        filteredMappings.add(mapping);
+    }
+
+    return filteredMappings;
+}
     public static void processSubmitRecordsForApproval(List<SObject> records, String comments) {
         validateRecordListIsNotEmpty(records, 'List of submitted records for approval is empty.');
         SObjectType sObjType = records[0].getSObjectType();
@@ -153,15 +211,17 @@ public with sharing class CustomAdvancedApprovalsHelper {
         Set<String> fieldNames = getFieldNamesFromFieldMappings(approvalFieldMappings);
         fieldNames.addAll(getFieldNamesFromApprovalRuleConditions(approvalRules));
         fieldNames.addAll(
-            new List<String>{
-                'Excelitas_Product_Family__c',
-                'Excelitas_Product_SubFamily__c',
-                'Product2Id',
-                'Order.OwnerId',
-                'Order.CreatedById'
-            }
+          new List<String>{
+            'Excelitas_Product_Family__c',
+            'Excelitas_Product_SubFamily__c',
+            'Product2Id',
+            'Order.OwnerId',
+            'Order.CreatedById',
+            'Order.RecordType.Name'
+        }
         );
         records = getRecordsWithDynamicFields(sObjType, new Map<Id, SObject>(records).keySet(), fieldNames, new Map<String, Set<String>>());
+        approvalFieldMappings = filterApprovalMappingsByOrderRecordType(approvalFieldMappings,records);
         Map<String, Map<String, Map<Custom_Advanced_Approval_Field_Mapping__mdt, Set<SObject>>>> orderItemsByApprovalMapping = getRecordsByApprovalMapping(
             approvalFieldMappings,
             records
