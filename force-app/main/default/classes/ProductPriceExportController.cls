@@ -791,6 +791,55 @@ public with sharing class ProductPriceExportController {
         return response;
     }
 
+    public class SellingSiteMappingRow {
+        @AuraEnabled public String sellingSite { get; set; }
+        @AuraEnabled public String salesOrganization { get; set; }
+        @AuraEnabled public String distributionChannel { get; set; }
+
+        public SellingSiteMappingRow(
+            String sellingSite,
+            String salesOrganization,
+            String distributionChannel
+        ) {
+            this.sellingSite = sellingSite;
+            this.salesOrganization = salesOrganization;
+            this.distributionChannel = distributionChannel;
+        }
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static List<SellingSiteMappingRow> getSellingSiteMappings() {
+        List<SellingSiteMappingRow> mappings =
+            new List<SellingSiteMappingRow>();
+
+        String soql =
+            'SELECT Name, Sales_Organization__c, Dis_Channel__c ' +
+            'FROM Excelitas_Site__c ' +
+            'WHERE Sales_Organization__c != null ' +
+            'AND Sales_Organization__c != \'\' ' +
+            'AND Dis_Channel__c != null ' +
+            'AND Dis_Channel__c != \'\' ' +
+            'ORDER BY Name';
+
+        List<SObject> sites = Database.queryWithBinds(
+            soql,
+            new Map<String, Object>(),
+            AccessLevel.USER_MODE
+        );
+
+        for (SObject site : sites) {
+            mappings.add(
+                new SellingSiteMappingRow(
+                    (String) site.get('Name'),
+                    String.valueOf(site.get('Sales_Organization__c')),
+                    String.valueOf(site.get('Dis_Channel__c'))
+                )
+            );
+        }
+
+        return mappings;
+    }
+
     @AuraEnabled(cacheable=true)
     public static List<NewProductTemplateColumn> getNewProductTemplateColumns() {
         List<NewProductTemplateColumn> columns =

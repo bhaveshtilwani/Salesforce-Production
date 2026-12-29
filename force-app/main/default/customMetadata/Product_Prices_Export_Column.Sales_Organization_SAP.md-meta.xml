@@ -16,7 +16,7 @@
     </values>
     <values>
         <field>Excel_Formula__c</field>
-        <value xsi:nil="true"/>
+        <value xsi:type="xsd:string">=IFERROR(VLOOKUP({{Selling_Site}},&apos;SiteMapping&apos;!$A:$C,2,FALSE),&quot;&quot;)</value>
     </values>
     <values>
         <field>Export_Template_Type__c</field>
