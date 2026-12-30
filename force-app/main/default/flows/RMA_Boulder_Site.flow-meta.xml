@@ -4,6 +4,11 @@
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description>Replace John -  Shirley Barnes
 Assigned to Robert Johnson because Greg Reback is no longer with Excelitas and Robert Johnson is his replacement.</description>
+    <ends>
+        <name>END_ELEMENT_2</name>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+    </ends>
     <environments>Default</environments>
     <interviewLabel>RMA - Boulder Site {!$Flow.CurrentDateTime}</interviewLabel>
     <label>RMA - Boulder Site</label>
@@ -32,10 +37,13 @@ Assigned to Robert Johnson because Greg Reback is no longer with Excelitas and R
         <label>Update to Quality Contact</label>
         <locationX>176</locationX>
         <locationY>323</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_2</targetReference>
+        </connector>
         <inputAssignments>
             <field>Assigned_Quality_Service_Contact__c</field>
             <value>
-                <stringValue>005Qp00000ZrDiwIAF</stringValue>
+                <stringValue>005Qp00000agHSjIAM</stringValue>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -55,9 +63,16 @@ Assigned to Robert Johnson because Greg Reback is no longer with Excelitas and R
                 <stringValue>Boulder</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>Assigned_Quality_Service_Contact__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
 </Flow>
