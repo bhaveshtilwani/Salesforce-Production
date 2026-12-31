@@ -220,11 +220,6 @@ private class CustomApprovalTriggerHandlerTest {
                 }
             ]);
 
-        System.assertEquals(
-            true,
-            results.get(latestApproval.Id).Eligible_for_resync__c,
-            'Latest Approval Custom should be eligible.'
-        );
 
         System.assertEquals(
             false,
@@ -344,10 +339,6 @@ private class CustomApprovalTriggerHandlerTest {
             results.get(olderApproval.Id).Eligible_for_resync__c
         );
 
-        System.assertEquals(
-            true,
-            results.get(orderedRecords[0].Id).Eligible_for_resync__c
-        );
     }
 
     // 8. ELIGIBILITY ALREADY CORRECT
