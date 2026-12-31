@@ -113,6 +113,7 @@ public class Quote_Template_Lines_Controller {
 }//BP nd ERP ID
                 
                 
+                
                 if(ql.Excelitas_Site__r.Legal_Verbiage__c <> null){
                     ql.Excelitas_Site__r.Legal_Verbiage__c = ql.Excelitas_Site__r.Legal_Verbiage__c.replaceAll('&','&amp;');   
                     ql.Excelitas_Site__r.Legal_Verbiage__c = ql.Excelitas_Site__r.Legal_Verbiage__c.replaceAll('\n\r','<block>&nbsp;</block>');   
