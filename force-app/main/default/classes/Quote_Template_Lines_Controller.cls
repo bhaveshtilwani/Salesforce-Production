@@ -130,6 +130,7 @@ if (ql.Excelitas_Site__c != null) {
 }//stridely
     
                
+               
                 
                 if(ql.Excelitas_Site__r.Legal_Verbiage__c <> null){
                     ql.Excelitas_Site__r.Legal_Verbiage__c = ql.Excelitas_Site__r.Legal_Verbiage__c.replaceAll('&','&amp;');   
