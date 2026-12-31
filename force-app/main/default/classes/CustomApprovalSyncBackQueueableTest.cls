@@ -188,4 +188,154 @@ private class CustomApprovalSyncBackQueueableTest {
             ]
         );
     }
+    
+@IsTest
+static void testSuccessfulApprovalSync() {
+
+    List<Approval_Custom__c> approvals = getApprovals();
+    Approval_Custom__c approval = approvals[0];
+
+    // Transition approval to Approved
+    approval.Status__c = 'Approved';
+    approval.Auto_Approved__c = true;
+    update approval;
+
+    Test.setMock(
+        HttpCalloutMock.class,
+        new SuccessMock()
+    );
+
+    Test.startTest();
+
+    System.enqueueJob(
+        new CustomApprovalSyncBackQueueable(
+            new Set<Id>{approval.Id}
+        )
+    );
+
+    Test.stopTest();
+
+    List<Log_Customer_Requests__c> logs = [
+        SELECT Id, Status__c, Error_Code__c,
+               Payload__c, API__c
+        FROM Log_Customer_Requests__c
+        WHERE API__c = 'Order Approval Sync'
+    ];
+
+    System.assertEquals(2, logs.size());
+    System.assertEquals('Success', logs[0].Status__c);
+    System.assertEquals('200', logs[0].Error_Code__c);
+    System.assert(logs[0].Payload__c.contains('"Response_Action" : "A"'));
+}
+
+
+@IsTest
+static void testFailedApprovalSync() {
+
+    List<Approval_Custom__c> approvals = getApprovals();
+    Approval_Custom__c approval = approvals[0];
+
+    approval.Status__c = 'Rejected';
+    approval.Auto_Approved__c = true;
+    update approval;
+
+    Test.setMock(
+        HttpCalloutMock.class,
+        new FailureMock()
+    );
+
+    Test.startTest();
+
+    System.enqueueJob(
+        new CustomApprovalSyncBackQueueable(
+            new Set<Id>{approval.Id}
+        )
+    );
+
+    Test.stopTest();
+
+    List<Log_Customer_Requests__c> logs = [
+        SELECT Id, Status__c, Error_Code__c,
+               Error_Description__c, Payload__c
+        FROM Log_Customer_Requests__c
+        WHERE API__c = 'Order Approval Sync'
+    ];
+
+    System.assertEquals(2, logs.size());
+    System.assertEquals('Failed', logs[0].Status__c);
+    System.assertEquals('400', logs[0].Error_Code__c);
+    System.assertEquals('{"message":"Bad Request"}', logs[0].Error_Description__c);
+    System.assert(logs[0].Payload__c.contains('"Response_Action" : "R"'));
+}
+
+
+@IsTest
+static void testApprovalSyncCalloutException() {
+
+    List<Approval_Custom__c> approvals = getApprovals();
+    Approval_Custom__c approval = approvals[0];
+
+    approval.Status__c = 'Approved';
+    approval.Auto_Approved__c = true;
+    update approval;
+
+    Test.setMock(
+        HttpCalloutMock.class,
+        new ExceptionMock()
+    );
+
+    Test.startTest();
+
+    System.enqueueJob(
+        new CustomApprovalSyncBackQueueable(
+            new Set<Id>{approval.Id}
+        )
+    );
+
+    Test.stopTest();
+
+    List<Log_Customer_Requests__c> logs = [
+        SELECT Id, Status__c, Error_Code__c,
+               Error_Description__c
+        FROM Log_Customer_Requests__c
+        WHERE API__c = 'Order Approval Sync'
+    ];
+
+    System.assertEquals(2, logs.size());
+    System.assertEquals('Failed', logs[0].Status__c);
+    System.assertEquals('EXCEPTION', logs[0].Error_Code__c);
+
+    System.assert(
+        logs[0].Error_Description__c.contains(
+            'Simulated SAP connection failure'
+        )
+    );
+}
+
+
+@IsTest
+static void testRequestedApprovalDoesNotSync() {
+
+    List<Approval_Custom__c> approvals = getApprovals();
+
+    Test.startTest();
+
+    System.enqueueJob(
+        new CustomApprovalSyncBackQueueable(
+            new Set<Id>{approvals[0].Id}
+        )
+    );
+
+    Test.stopTest();
+
+    System.assertEquals(
+        0,
+        [
+            SELECT COUNT()
+            FROM Log_Customer_Requests__c
+            WHERE API__c = 'Order Approval Sync'
+        ]
+    );
+}
+
 }

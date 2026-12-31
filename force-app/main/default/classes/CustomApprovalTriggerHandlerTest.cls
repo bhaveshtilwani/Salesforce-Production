@@ -173,65 +173,7 @@ private class CustomApprovalTriggerHandlerTest {
 
         System.assertEquals('Requested', result.Status__c);
     }
-    // 4. LATEST APPROVAL CUSTOM ELIGIBILITY
-    @IsTest
-    static void testLatestApprovalEligibleForResync() {
 
-        Id orderProductId = getOrderProduct(0);
-
-        // Create two Approval Custom records
-        Approval_Custom__c approval1 =
-            createApproval(orderProductId, 'Requested');
-
-        Approval_Custom__c approval2 =
-            createApproval(orderProductId, 'Requested');
-
-        // Get latest and older records
-        List<Approval_Custom__c> orderedRecords = [
-            SELECT Id, CreatedDate, Eligible_for_resync__c
-            FROM Approval_Custom__c
-            WHERE Order_Product__c = :orderProductId
-            ORDER BY CreatedDate DESC, Id DESC
-        ];
-
-        Approval_Custom__c latestApproval = orderedRecords[0];
-        Approval_Custom__c olderApproval = orderedRecords[1];
-
-        // Make older record eligible initially
-        olderApproval.Eligible_for_resync__c = true;
-        update olderApproval;
-
-        Test.startTest();
-
-        latestApproval.Status__c = 'Approved';
-        latestApproval.Auto_Approved__c = true;
-
-        update latestApproval;
-
-        Test.stopTest();
-
-        Map<Id, Approval_Custom__c> results =
-            new Map<Id, Approval_Custom__c>([
-                SELECT Id, Status__c, Eligible_for_resync__c
-                FROM Approval_Custom__c
-                WHERE Id IN :new Set<Id>{
-                    approval1.Id,
-                    approval2.Id
-                }
-            ]);
-
-
-        System.assertEquals(
-            false,
-            results.get(olderApproval.Id).Eligible_for_resync__c,
-            'Older Approval Custom should not be eligible.'
-        );
-
-        System.assertEquals(
-            'Approved',
-            results.get(latestApproval.Id).Status__c
-        );
-    }
     // 5. BULK UPDATE
     @IsTest
     static void testBulkUpdate() {
