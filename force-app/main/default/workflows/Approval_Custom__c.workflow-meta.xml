@@ -5,10 +5,15 @@
         <description>Order Resync Mail Alert</description>
         <protected>false</protected>
         <recipients>
+            <field>Requester_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
             <field>Assigned_To__c</field>
             <type>userLookup</type>
         </recipients>
-        <senderType>CurrentUser</senderType>
+        <senderAddress>techsupport@excelitas.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
         <template>Approval_Request/Order_Resync_Mail_Request</template>
     </alerts>
 </Workflow>
