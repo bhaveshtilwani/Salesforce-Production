@@ -199,6 +199,12 @@ public static List<Custom_Advanced_Approval_Field_Mapping__mdt>
     return filteredMappings;
 }
     public static void processSubmitRecordsForApproval(List<SObject> records, String comments) {
+System.debug(LoggingLevel.ERROR,'### START processSubmitRecordsForApproval');
+
+System.debug(LoggingLevel.ERROR,'### Records: ' + records);
+
+System.debug(LoggingLevel.ERROR,'### Approval mappings: ' + approvalFieldMappings.size());
+      
         validateRecordListIsNotEmpty(records, 'List of submitted records for approval is empty.');
         SObjectType sObjType = records[0].getSObjectType();
         List<Custom_Advanced_Approval_Field_Mapping__mdt> approvalFieldMappings = getFieldMappingsByObjectType(sObjType);
@@ -231,7 +237,16 @@ public static List<Custom_Advanced_Approval_Field_Mapping__mdt>
             approvalRuleByTypesMap,
             comments
         );
-        insertCustomApprovals(customApprovalsToInsert);
+System.debug(LoggingLevel.ERROR,'### Total Approval Records: ' +
+    customApprovalsToInsert.size());
+
+for (Approval_Custom__c approval : customApprovalsToInsert) {
+    System.debug(LoggingLevel.ERROR,'### Approval Details: ' + approval);
+}
+
+insert customApprovalsToInsert;
+
+System.debug(LoggingLevel.ERROR,'### Approval records inserted successfully');
     }
 
     public static List<Custom_Advanced_Approval_Field_Mapping__mdt> getFieldMappingsByObjectType(SObjectType sObjType) {
@@ -734,6 +749,10 @@ public static List<Approval_Custom__c> createCustomApprovalRecordsForSObjects(
                 Approval_Custom__c approvalCustom = createNewCustomApproval(sObj, approvalRule, requestedField, fieldMapping, comments);
                 approvalCustom.Status__c = approvalStatus;
                 result.add(approvalCustom);
+System.debug(LoggingLevel.ERROR, '### APPROVAL RECORD CREATED ###');
+System.debug(LoggingLevel.ERROR, '### Approval Rule: ' + approvalRule.Id);
+System.debug(LoggingLevel.ERROR, '### Approver: ' + approvalRule.sbaa__Approver__c);
+System.debug(LoggingLevel.ERROR, '### Approval Status: ' + approvalCustom.Status__c);
             }
 
             if (hasRuleMatch)

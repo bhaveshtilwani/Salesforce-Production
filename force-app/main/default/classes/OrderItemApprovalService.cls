@@ -1,5 +1,5 @@
 public with sharing class OrderItemApprovalService {
- 
+    
     @InvocableMethod(
 
         label='Submit Order Products for Approval'
@@ -9,6 +9,8 @@ public with sharing class OrderItemApprovalService {
     )
 
     public static void submitForApproval(List<Id> orderItemIds) {
+System.debug(LoggingLevel.ERROR, '### START OrderItemApprovalService.submitForApproval ###');
+System.debug(LoggingLevel.ERROR, '### Order Item IDs: ' + orderItemIds);
  
         // 1. Validate input
 
@@ -82,6 +84,9 @@ public with sharing class OrderItemApprovalService {
         //    product subfamily, and configured conditions.
 
         //    Create custom approval records using the existing helper.
+System.debug(LoggingLevel.ERROR,'### Items to process: ' + itemsToProcess.size());
+
+System.debug(LoggingLevel.ERROR,'### Calling CustomAdvancedApprovalsHelper');
 
         CustomAdvancedApprovalsHelper.processSubmitRecordsForApproval(
 
