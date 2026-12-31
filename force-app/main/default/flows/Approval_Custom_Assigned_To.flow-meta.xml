@@ -35,6 +35,12 @@
                 <elementReference>$Record.Approver__r.sbaa__User__c</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Requester_Email__c</field>
+            <value>
+                <elementReference>$Record.Order_Product__r.Requester_Mail_Id__c</elementReference>
+            </value>
+        </inputAssignments>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
@@ -47,5 +53,5 @@
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
 </Flow>

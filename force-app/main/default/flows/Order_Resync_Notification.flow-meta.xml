@@ -144,7 +144,6 @@
         <connector>
             <targetReference>Is_it_SAP_Order_Approval_Record_type</targetReference>
         </connector>
-        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
         <filters>
             <field>SFDC_Integration_Status__c</field>
@@ -154,8 +153,8 @@
             </value>
         </filters>
         <object>OrderItem</object>
-        <recordTriggerType>Update</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
 </Flow>
