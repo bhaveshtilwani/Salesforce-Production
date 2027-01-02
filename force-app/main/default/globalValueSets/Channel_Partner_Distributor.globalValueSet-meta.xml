@@ -176,6 +176,11 @@
         <label>Best Scientific Ltd</label>
     </customValue>
     <customValue>
+        <fullName>BioVision</fullName>
+        <default>false</default>
+        <label>BioVision</label>
+    </customValue>
+    <customValue>
         <fullName>BlueRidge Industrial Sales</fullName>
         <default>false</default>
         <label>BlueRidge Industrial Sales</label>
@@ -284,11 +289,6 @@
         <fullName>Danh Huy Co.,Ltd.</fullName>
         <default>false</default>
         <label>Danh Huy Co.,Ltd.</label>
-    </customValue>
-    <customValue>
-        <fullName>Diagramm Halbach</fullName>
-        <default>false</default>
-        <label>Diagramm Halbach</label>
     </customValue>
     <customValue>
         <fullName>Didimy</fullName>
@@ -474,6 +474,11 @@
         <fullName>Guido Ammirata S.r.l.</fullName>
         <default>false</default>
         <label>Guido Ammirata S.r.l.</label>
+    </customValue>
+    <customValue>
+        <fullName>Diagramm Halbach</fullName>
+        <default>false</default>
+        <label>Halbach</label>
     </customValue>
     <customValue>
         <fullName>Hitech Automation</fullName>
@@ -746,6 +751,11 @@
         <label>Micro Optical Solutions</label>
     </customValue>
     <customValue>
+        <fullName>Microscope World</fullName>
+        <default>false</default>
+        <label>Microscope World</label>
+    </customValue>
+    <customValue>
         <fullName>Microsystems s.r.l.</fullName>
         <default>false</default>
         <label>Microsystems s.r.l.</label>
@@ -779,6 +789,11 @@
         <fullName>Monolitic</fullName>
         <default>false</default>
         <label>Monolitic</label>
+    </customValue>
+    <customValue>
+        <fullName>Mouser Electronics</fullName>
+        <default>false</default>
+        <label>Mouser Electronics</label>
     </customValue>
     <customValue>
         <fullName>Movetec</fullName>
@@ -1036,6 +1051,11 @@
         <label>Rep Tech</label>
     </customValue>
     <customValue>
+        <fullName>Research Precision Instruments</fullName>
+        <default>false</default>
+        <label>Research Precision Instruments</label>
+    </customValue>
+    <customValue>
         <fullName>Richard Schahl GmbH</fullName>
         <default>false</default>
         <label>Richard Schahl GmbH</label>
@@ -1164,6 +1184,11 @@
         <fullName>Spectropol</fullName>
         <default>false</default>
         <label>Spectropol</label>
+    </customValue>
+    <customValue>
+        <fullName>STARK Scientific</fullName>
+        <default>false</default>
+        <label>STARK Scientific</label>
     </customValue>
     <customValue>
         <fullName>Stemmer Imaging</fullName>
@@ -1311,6 +1336,11 @@
         <label>VLT</label>
     </customValue>
     <customValue>
+        <fullName>W. H. Nuhsbaum</fullName>
+        <default>false</default>
+        <label>W. H. Nuhsbaum</label>
+    </customValue>
+    <customValue>
         <fullName>Warsash Scientific</fullName>
         <default>false</default>
         <label>Warsash Scientific</label>
@@ -1346,41 +1376,11 @@
         <label>Zen Industrial</label>
     </customValue>
     <customValue>
-        <fullName>STARK Scientific</fullName>
-        <default>false</default>
-        <label>STARK Scientific</label>
-    </customValue>
-    <customValue>
-        <fullName>BioVision</fullName>
-        <default>false</default>
-        <label>BioVision</label>
-    </customValue>
-    <customValue>
-        <fullName>W. H. Nuhsbaum</fullName>
-        <default>false</default>
-        <label>W. H. Nuhsbaum</label>
-    </customValue>
-    <customValue>
-        <fullName>Microscope World</fullName>
-        <default>false</default>
-        <label>Microscope World</label>
-    </customValue>
-    <customValue>
-        <fullName>Research Precision Instruments</fullName>
-        <default>false</default>
-        <label>Research Precision Instruments</label>
-    </customValue>
-    <customValue>
-        <fullName>Anton &amp; Associates</fullName>
-        <default>false</default>
-        <label>Anton &amp; Associates</label>
-    </customValue>
-    <customValue>
         <fullName>New Technology / Newtech</fullName>
         <default>false</default>
         <isActive>false</isActive>
         <label>New Technology / Newtech</label>
     </customValue>
     <masterLabel>Channel Partner/Distributor</masterLabel>
-    <sorted>false</sorted>
+    <sorted>true</sorted>
 </GlobalValueSet>
