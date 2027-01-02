@@ -82,6 +82,7 @@ public class Quote_Template_Lines_Controller_Test {
             SBQQ__Quote__c = quoteId,
             SBQQ__Product__c = productId,
             SBQQ__Quantity__c = 1,
+            SBQQ__ListPrice__c = 100,
             SBQQ__NetPrice__c = 100,
             //SBQQ__NetTotal__c = 100,
             Excelitas_Site__c = siteId,
